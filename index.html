@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>AI業務外注・代行コスト＆ROI採算プロ | AI Agency & Automation ROI Calculator</title>
+  <meta name="description" content="生成AI導入や業務外注・SNS運用代行の投資回収期間とコスト削減額、自社粗利を同時に試算できる無料ROIシミュレーターです。A4提案書の作成や主要8言語・外貨換算にも対応し、ブラウザ完結で安全にご利用いただけます。" />
+  <meta name="robots" content="index, follow" />
+  <!-- Google AdSense 審査・本番用スクリプト (Publisher ID: ca-pub-8713063737815422) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", Meiryo, sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* AdSense広告スロット（審査前・広告未設定時は完全非表示） */
+    .ad-slot {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      margin: 12px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-slot.ad-active {
+      display: block;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 16px 16px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-select {
+      font-size: 16px; /* iPhone Safari自動ズーム防止 */
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-header {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .btn-header.client-mode-on {
+      background: #10b981;
+      border-color: #34d399;
+      color: #06281e;
+    }
+    h1.app-title {
+      margin: 4px 0 6px;
+      font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .app-subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* クライアント提示モード通知バナー */
+    .client-banner {
+      display: none;
+      background: #065f46;
+      color: #ecfdf5;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    body.is-client-mode .client-banner {
+      display: block;
+    }
+    body.is-client-mode .internal-only {
+      display: none !important;
+    }
+
+    /* メインレイアウト */
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    /* カードUI */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+
+    /* クイック操作バー */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      opacity: 0.92;
+    }
+    .btn-danger-outline {
+      border-color: #fca5a5;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .btn-sm {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+
+    /* フォーム要素（iPhone Safari自動ズーム防止のためfont-size:16px徹底） */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      font-size: 16px; /* 16px以上でiOSズーム防止 */
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .section-divider {
+      margin: 16px 0 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .internal-box {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .internal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f59e0b;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* アコーディオン (<details>) */
+    details.opt-accordion {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    details.opt-accordion summary {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      background: #f1f5f9;
+    }
+    details.opt-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    details.opt-accordion summary::after {
+      content: "＋";
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    details.opt-accordion[open] summary::after {
+      content: "－";
+    }
+    .accordion-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .helper-box {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .helper-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    /* 結果KPIグリッド */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi-card.highlight {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+    .kpi-card.profit {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 機会損失アラートボックス */
+    .loss-alert {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--danger);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .loss-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--danger);
+      margin: 0 0 6px;
+    }
+    .loss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .loss-item {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 6px 4px;
+      border: 1px solid #fee2e2;
+    }
+    .loss-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .loss-item strong {
+      font-size: 13.5px;
+      color: var(--danger);
+    }
+
+    /* 逆算ボックス */
+    .reverse-box {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .reverse-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .reverse-row input {
+      width: 90px;
+    }
+
+    /* 3段階プラン比較テーブル */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table.plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+    table.plan-table th, table.plan-table td {
+      border: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: right;
+    }
+    table.plan-table th:first-child, table.plan-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      background: var(--surface-alt);
+    }
+    table.plan-table th {
+      background: #e2e8f0;
+      text-align: center;
+      font-weight: 800;
+    }
+    table.plan-table input {
+      font-size: 16px;
+      padding: 4px 6px;
+      text-align: right;
+      width: 105px;
+    }
+
+    /* 免責ボックス */
+    .disclaimer-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 履歴・比較リスト */
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+    .history-meta {
+      font-size: 13px;
+    }
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 解説記事・FAQセクション */
+    .article-section {
+      margin-top: 26px;
+    }
+    .article-section h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin: 20px 0 10px;
+    }
+    .article-section h3 {
+      font-size: 1.02rem;
+      margin: 14px 0 6px;
+      color: var(--text);
+    }
+    .article-section p, .article-section li {
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    .faq-q {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* モーダル（提案書プレビュー・2案件比較用） */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      padding: 14px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      background: #ffffff;
+      width: 100%;
+      max-width: 820px;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .proposal-sheet {
+      border: 1px solid #94a3b8;
+      padding: 22px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .proposal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .proposal-issuer {
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .proposal-title-block {
+      text-align: right;
+    }
+    .proposal-title-block h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      color: #1e3a8a;
+    }
+    .proposal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    .proposal-table th, .proposal-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+    }
+    .proposal-table th {
+      background: #f1f5f9;
+      text-align: left;
+      width: 42%;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* フッター */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 16px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* 印刷用スタイル（A4縦1枚最適化・不要UI完全非表示） */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .site-header,
+      .client-banner,
+      .ad-slot,
+      .no-print,
+      .site-footer,
+      .toast {
+        display: none !important;
+      }
+      body.print-proposal-mode .container {
+        display: none !important;
+      }
+      body.print-proposal-mode #proposalModal {
+        display: block !important;
+        position: static !important;
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body.print-proposal-mode #proposalModal .modal-panel {
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .proposal-sheet, .card, .kpi-card, .proposal-table, .proposal-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .proposal-sheet {
+        border: 1px solid #334155 !important;
+        padding: 14px !important;
+      }
+      .proposal-table th, .proposal-table td {
+        padding: 5px 8px !important;
+        font-size: 10pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="client-banner" id="clientBanner" data-i18n="client_banner_text">
+    🔒 クライアント提示用モード ON（自社原価・粗利は非表示になっています）
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="brand-badge" data-i18n="badge_text">B2B AI &amp; OUTSOURCING ROI PRO</span>
+        <div class="header-controls">
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="auto">🌐 AUTO</option>
+            <option value="ja">日本語 (JA)</option>
+            <option value="en">English (EN)</option>
+            <option value="zh">简体中文 (ZH)</option>
+            <option value="ko">한국어 (KO)</option>
+            <option value="es">Español (ES)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="de">Deutsch (DE)</option>
+          </select>
+          <button type="button" id="btnClientMode" class="btn-header" data-i18n="btn_client_mode_off">👁️ クライアント提示モード: OFF</button>
+          <button type="button" id="btnShareHeader" class="btn-header" data-i18n="btn_share">🔗 知人・同僚に紹介する</button>
+        </div>
+      </div>
+      <h1 class="app-title" data-i18n="app_h1">AI業務外注・代行コスト＆ROI採算プロ｜投資回収・粗利シミュレーター</h1>
+      <p class="app-subtitle" data-i18n="app_subtitle">AI導入ROI計算・業務外注コスト削減・SNS運用代行の見積り粗利と投資回収期間を即時試算＆A4提案書出力</p>
+    </div>
+  </header>
+
+  <!-- AdSense広告枠1（ヘッダー下・審査前非表示） -->
+  <div class="ad-slot" id="adSlotTop" aria-hidden="true"></div>
+
+  <main class="container">
+    <div class="main-grid">
+      <!-- 左カラム：入力フォーム -->
+      <section aria-label="Input Panel">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="sec_input_title">1. 案件条件・コスト入力</span>
+          </div>
+
+          <div class="quick-bar">
+            <button type="button" id="btnLoadSample" class="btn btn-primary btn-sm" data-i18n="btn_sample">✨ サンプル雛形を入力</button>
+            <button type="button" id="btnClearForm" class="btn btn-danger-outline btn-sm" data-i18n="btn_clear">🧹 入力クリア（初期化）</button>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="projectName" data-i18n="lbl_project_name">案件名・提案プラン名</label>
+              <input type="text" id="projectName" data-i18n-placeholder="ph_project_name" placeholder="例：SNS運用＆AI自動応答代行プラン" />
+            </div>
+            <div class="field">
+              <label for="currencySelect" data-i18n="lbl_currency">通貨・税表記設定</label>
+              <div style="display:flex; gap:6px;">
+                <select id="currencySelect" aria-label="Currency">
+                  <option value="JPY">¥ (JPY)</option>
+                  <option value="USD">$ (USD)</option>
+                  <option value="EUR">€ (EUR)</option>
+                  <option value="GBP">£ (GBP)</option>
+                  <option value="KRW">₩ (KRW)</option>
+                  <option value="CNY">¥ (CNY)</option>
+                </select>
+                <select id="taxSelect" aria-label="Tax label">
+                  <option value="excl" data-i18n="tax_excl">税別</option>
+                  <option value="incl" data-i18n="tax_incl">税込</option>
+                  <option value="none" data-i18n="tax_none">税表記なし</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider" data-i18n="div_current_cost">▼ クライアントの現状業務コスト（導入前）</div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="curHours" data-i18n="lbl_cur_hours">月間の対象業務工数（時間/月）</label>
+              <input type="number" id="curHours" min="0" step="0.5" value="80" />
+            </div>
+            <div class="field">
+              <label for="curHourlyRate" data-i18n="lbl_cur_rate">担当者の実質時間単価（人件費）</label>
+              <input type="number" id="curHourlyRate" min="0" step="10" value="3000" />
+            </div>
+            <div class="field">
+              <label for="curOtherCost" data-i18n="lbl_cur_other">既存の外部委託・ツール月額費</label>
+              <input type="number" id="curOtherCost" min="0" step="100" value="50000" />
+            </div>
+            <div class="field">
+              <label for="reductionRate" data-i18n="lbl_reduction_rate">AI・外注による業務削減率（%）</label>
+              <input type="number" id="reductionRate" min="0" max="100" step="1" value="75" />
+            </div>
+          </div>
+
+          <div class="section-divider" data-i18n="div_proposal_price">▼ ご提案料金（クライアントお支払い額）</div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="propInitFee" data-i18n="lbl_prop_init">初期導入・設計費用（スポット）</label>
+              <input type="number" id="propInitFee" min="0" step="1000" value="300000" />
+            </div>
+            <div class="field">
+              <label for="propMonthlyFee" data-i18n="lbl_prop_monthly">月額運用・代行フィー（リテイナー）</label>
+              <input type="number" id="propMonthlyFee" min="0" step="1000" value="120000" />
+            </div>
+          </div>
+
+          <!-- 自社原価エリア（クライアント提示モード時は自動非表示） -->
+          <div class="internal-box internal-only" id="internalCostBox">
+            <span class="internal-badge" data-i18n="badge_internal">🔒 自社原価管理（クライアント非表示）</span>
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="costInitInternal" data-i18n="lbl_cost_init">初期構築の自社原価（スポット）</label>
+                <input type="number" id="costInitInternal" min="0" step="1000" value="90000" />
+              </div>
+              <div class="field">
+                <label for="costDirMonthly" data-i18n="lbl_cost_dir">月額：自社ディレクション人件費（固定）</label>
+                <input type="number" id="costDirMonthly" min="0" step="1000" value="30000" />
+              </div>
+              <div class="field">
+                <label for="costToolMonthly" data-i18n="lbl_cost_tool">月額：外部仕入・AIツール実費（変動）</label>
+                <input type="number" id="costToolMonthly" min="0" step="500" value="15000" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 折りたたみ詳細オプション (<details> 初期閉) -->
+          <details class="opt-accordion" id="detailOptions">
+            <summary data-i18n="acc_details_title">⚙️ 詳細オプション（立ち上がり期間・売上創出・時給換算・提案書発行元）</summary>
+            <div class="accordion-body">
+              <!-- 時給簡易換算ヘルパー -->
+              <div class="helper-box">
+                <p class="helper-title" data-i18n="helper_wage_title">💡 実質時給 簡易換算ヘルパー（法定福利費1.15倍加味）</p>
+                <div class="form-grid form-grid-2">
+                  <div class="field">
+                    <label for="helperMonthlySalary" data-i18n="lbl_helper_salary">額面月給</label>
+                    <input type="number" id="helperMonthlySalary" min="0" step="1000" value="350000" />
+                  </div>
+                  <div class="field">
+                    <label for="helperWorkHours" data-i18n="lbl_helper_hours">月間所定労働時間</label>
+                    <input type="number" id="helperWorkHours" min="1" step="1" value="160" />
+                  </div>
+                </div>
+                <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <span id="helperWagePreview" style="font-size:13px; font-weight:800; color:var(--accent);">--</span>
+                  <button type="button" id="btnApplyWage" class="btn btn-accent btn-sm" data-i18n="btn_apply_wage">単価欄に反映</button>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="rampUpMonths" data-i18n="lbl_ramp_up">導入立ち上がり期間（初月効果50%補正）</label>
+                  <select id="rampUpMonths">
+                    <option value="0" data-i18n="ramp_0">0ヶ月（初月から100%稼働）</option>
+                    <option value="1" selected data-i18n="ramp_1">1ヶ月（初月50%・2ヶ月目〜100%）</option>
+                    <option value="2" data-i18n="ramp_2">2ヶ月（1〜2ヶ月目50%補正）</option>
+                    <option value="3" data-i18n="ramp_3">3ヶ月（1〜3ヶ月目50%補正）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="addedRevenueMonthly" data-i18n="lbl_added_rev">創出される追加粗利・売上効果（月額/任意）</label>
+                  <input type="number" id="addedRevenueMonthly" min="0" step="1000" value="30000" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label for="issuerInfo" data-i18n="lbl_issuer_info">提案書の発行元情報（会社名・屋号・担当者・連絡先）</label>
+                <textarea id="issuerInfo" rows="3" data-i18n-placeholder="ph_issuer_info" placeholder="例：株式会社AIパートナーズ / 担当：山田 太郎 / TEL: 03-0000-0000"></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 保存済み履歴＆JSONバックアップ -->
+        <div class="card no-print">
+          <div class="card-title">
+            <span data-i18n="sec_history_title">📁 保存済み案件履歴＆2案件比較</span>
+            <button type="button" id="btnSaveHistory" class="btn btn-primary btn-sm" data-i18n="btn_save_history">＋ 現在の試算を保存</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <button type="button" id="btnCompareSelected" class="btn btn-accent btn-sm" data-i18n="btn_compare_2">⚖️ チェックした2案件を比較</button>
+            <button type="button" id="btnExportJson" class="btn btn-sm" data-i18n="btn_export_json">⬇️ JSON保存</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span data-i18n="btn_import_json">⬆️ JSON復元</span>
+              <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
+            </label>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- 右カラム：計算結果・機会損失・3段階プラン・提案書 -->
+      <section aria-label="Results Panel">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="sec_result_title">2. ROI・投資回収シミュレーション結果</span>
+          </div>
+
+          <!-- KPI 4枚 -->
+          <div class="kpi-grid">
+            <div class="kpi-card highlight">
+              <div class="kpi-label" data-i18n="kpi_monthly_net">クライアント月間純メリット</div>
+              <div class="kpi-value" id="resMonthlyNet">--</div>
+              <div class="kpi-sub" id="resMonthlyDetail">--</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="kpi-label" data-i18n="kpi_payback">初期投資の回収期間</div>
+              <div class="kpi-value" id="resPayback">--</div>
+              <div class="kpi-sub" id="resFirstYearNet">--</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-i18n="kpi_3yr_net">3年間（36ヶ月）累計純メリット</div>
+              <div class="kpi-value" id="res3YrNet">--</div>
+              <div class="kpi-sub" id="res3YrRoi">--</div>
+            </div>
+            <div class="kpi-card profit internal-only">
+              <div class="kpi-label" data-i18n="kpi_our_profit">自社粗利（初年度 / 月額）</div>
+              <div class="kpi-value" id="resOurProfit">--</div>
+              <div class="kpi-sub" id="resOurMargin">--</div>
+            </div>
+          </div>
+
+          <!-- 導入先送り「機会損失コスト」警告 -->
+          <div class="loss-alert">
+            <p class="loss-title" data-i18n="loss_alert_title">⚠️ 導入を1ヶ月先送りするごとの「機会損失コスト」</p>
+            <div class="loss-grid">
+              <div class="loss-item">
+                <span data-i18n="loss_1m">1ヶ月先送り損失</span>
+                <strong id="loss1M">--</strong>
+              </div>
+              <div class="loss-item">
+                <span data-i18n="loss_6m">半年（6ヶ月）放置</span>
+                <strong id="loss6M">--</strong>
+              </div>
+              <div class="loss-item">
+                <span data-i18n="loss_12m">1年（12ヶ月）放置</span>
+                <strong id="loss12M">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 目標回収月数からの「適正提案価格」逆算機能 -->
+          <div class="reverse-box no-print">
+            <strong style="font-size:13px; color:var(--warn);" data-i18n="rev_title">🎯 目標回収月数から「上限の月額提案価格」を逆算</strong>
+            <div class="reverse-row">
+              <label for="targetPaybackMonths" style="font-size:13px;" data-i18n="rev_label">目標回収月数:</label>
+              <input type="number" id="targetPaybackMonths" min="1" max="36" value="4" />
+              <span style="font-size:13px;" data-i18n="rev_unit">ヶ月以内</span>
+              <button type="button" id="btnApplyReversePrice" class="btn btn-sm" data-i18n="btn_apply_rev">この月額を適用</button>
+            </div>
+            <div id="reverseResultText" style="margin-top:6px; font-size:13.5px; font-weight:800; color:var(--text);">--</div>
+          </div>
+
+          <!-- 提案アクションボタン群 -->
+          <div class="quick-bar no-print" style="margin-top:14px;">
+            <button type="button" id="btnOpenProposal" class="btn btn-primary" data-i18n="btn_open_proposal">📄 A4提案書プレビュー＆印刷/PDF</button>
+            <button type="button" id="btnCopySummary" class="btn btn-accent" data-i18n="btn_copy_summary">📋 提案サマリーをコピー</button>
+            <button type="button" id="btnShareResult" class="btn" data-i18n="btn_share">🔗 知人・同僚に紹介する</button>
+          </div>
+
+          <!-- 直接微調整できる3段階プラン比較 -->
+          <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:14px;" data-i18n="plan3_title">📊 3段階プラン（ライト / スタンダード / プレミアム）比較表</strong>
+              <button type="button" id="btnToggle3Plans" class="btn btn-sm" data-i18n="btn_toggle_3plans">展開 / 再同期</button>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;" data-i18n="plan3_hint">※商談中に各プランの初期費・月額を直接書き換えて即座に回収期間を比較できます。</p>
+            <div class="table-wrap" id="plan3Container">
+              <table class="plan-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_item">比較項目</th>
+                    <th data-i18n="th_light">ライト（梅）</th>
+                    <th data-i18n="th_std">スタンダード（竹）</th>
+                    <th data-i18n="th_prem">プレミアム（松）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="td_init">初期導入費</td>
+                    <td><input type="number" id="pLightInit" step="1000" /></td>
+                    <td><input type="number" id="pStdInit" step="1000" /></td>
+                    <td><input type="number" id="pPremInit" step="1000" /></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="td_monthly">月額フィー</td>
+                    <td><input type="number" id="pLightMonth" step="1000" /></td>
+                    <td><input type="number" id="pStdMonth" step="1000" /></td>
+                    <td><input type="number" id="pPremMonth" step="1000" /></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="td_red">想定削減率(%)</td>
+                    <td><input type="number" id="pLightRed" min="0" max="100" /></td>
+                    <td><input type="number" id="pStdRed" min="0" max="100" /></td>
+                    <td><input type="number" id="pPremRed" min="0" max="100" /></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="td_net">月間純メリット</td>
+                    <td id="pLightNet">--</td>
+                    <td id="pStdNet">--</td>
+                    <td id="pPremNet">--</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="td_payback">投資回収期間</td>
+                    <td id="pLightPayback">--</td>
+                    <td id="pStdPayback">--</td>
+                    <td id="pPremPayback">--</td>
+                  </tr>
+                  <tr class="internal-only">
+                    <td data-i18n="td_margin">自社月額粗利</td>
+                    <td id="pLightProfit">--</td>
+                    <td id="pStdProfit">--</td>
+                    <td id="pPremProfit">--</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 結果画面直下の法的免責事項 -->
+          <div class="disclaimer-box" data-i18n="disclaimer_result">
+            ※免責事項：本ツールの試算結果・ROI・投資回収期間・粗利額は入力値に基づくシミュレーション目安であり、実際の導入成果や収益を保証するものではありません。本ツールの利用により生じた損害やトラブルについて運営者は一切の責任を負いません。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- AdSense広告枠2（結果画面下・解説記事上・審査前非表示） -->
+    <div class="ad-slot" id="adSlotMiddle" aria-hidden="true"></div>
+
+    <!-- SEO・AdSense審査対策：充実した解説記事・計算ロジック・FAQ -->
+    <article class="card article-section">
+      <h2 data-i18n="art_h2_1">AI導入 ROI 計算ツール＆業務外注コスト削減シミュレーションの活用ガイド</h2>
+      <p data-i18n="art_p_1">
+        生成AIやRPA、SNS運用代行・業務外注サービスを法人クライアントへ提案する際、最も成約率を左右するのは「導入費用に対して何ヶ月で投資回収できるか（投資回収期間）」と「現状の人件費・外注費からどれだけコスト削減できるか」の客観的な数値提示です。本ツールは、AI代行・制作エージェンシー・業務改善コンサルタント・企業のDX推進担当者が、商談の場で即座にROI（投資対効果）と自社粗利を同時計算できる採算シミュレーターです。
+      </p>
+
+      <h3 data-i18n="art_h3_logic">1. 実務に即した計算ロジック（立ち上がり期間・売上創出・原価分離）</h3>
+      <ul>
+        <li data-i18n="art_li_1"><strong>実質削減コストの算出：</strong>「月間業務工数 × 実質時間単価 × 削減率 ＋ 既存外注削減分」から、新しい月額代行フィーを差し引いた金額を月間純メリットとして算出します。詳細オプションでは、額面月給と所定労働時間から法定福利費（1.15倍目安）を含めた実質時給をワンタップで換算できます。</li>
+        <li data-i18n="art_li_2"><strong>立ち上がり期間（ランプアップ補正）：</strong>AIツールや外注フローの導入初月は業務引き継ぎやプロンプト調整が発生するため、初月の削減効果を50%として初年度累計メリットおよび回収月数を現実的に補正できます。</li>
+        <li data-i18n="art_li_3"><strong>攻めと守りの両面評価：</strong>コスト削減（守り）だけでなく、SNS運用代行やAI営業支援によって創出される「月間の追加粗利（攻め）」を合算できるため、経営層や社内稟議を通しやすい提案書を作成できます。</li>
+        <li data-i18n="art_li_4"><strong>自社粗利の二段階管理とクライアント提示モード：</strong>自社原価を「ディレクション人件費（固定）」と「外部仕入・AIツール実費（変動）」に分けて粗利率を管理しつつ、商談中はワンタップで「クライアント提示用モード」に切り替えて原価情報を完全に隠すことができます。</li>
+      </ul>
+
+      <h2 data-i18n="art_h2_faq">よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q1">Q1. 商談中にクライアントへ画面を見せても自社原価はバレませんか？</div>
+        <p class="faq-a" data-i18n="faq_a1">A. 画面上部の「クライアント提示モード」をONにすると、自社原価入力欄・自社粗利KPI・3段階プラン比較表の自社粗利行が即座に非表示になります。解除時には確認ダイアログが表示されるため、誤操作で原価が見える心配もありません。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q2">Q2. 入力した案件データや発行元の会社情報は外部サーバーに送信されますか？</div>
+        <p class="faq-a" data-i18n="faq_a2">A. いいえ、一切送信されません。すべての計算処理とデータ保存（自動ドラフト保存・案件履歴・発行元情報）はお使いのブラウザ内のLocalStorageのみで完結します。オフライン環境や機密性の高い商談でも安心してご利用いただけます。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q3">Q3. 提案書をPDFファイルとして保存したり、紙に印刷したりできますか？</div>
+        <p class="faq-a" data-i18n="faq_a3">A. はい。「A4提案書プレビュー＆印刷/PDF」ボタンからクライアント提出用の提案サマリーシートを表示し、印刷ボタンから「PDFに保存」を選択することで、不要なボタンや入力欄を除いた綺麗なA4縦1枚の提案書PDFを出力できます。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q4">Q4. 外貨（米ドル・ユーロ・ウォンなど）での海外クライアント向け提案にも対応していますか？</div>
+        <p class="faq-a" data-i18n="faq_a4">A. はい。通貨切替（JPY / USD / EUR / GBP / KRW / CNY）と主要8言語（日本語・英語・中国語・韓国語・スペイン語・ポルトガル語・フランス語・ドイツ語）に対応しており、サンプル雛形ボタンも選択中の通貨スケールに合わせて自動調整されます。</p>
+      </div>
+    </article>
+  </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー・免責事項</a>
+      </div>
+      <p style="margin:0 0 6px;" data-i18n="footer_disclaimer">
+        【法的免責事項】当サイトが提供する計算結果およびシミュレーション数値は参考値であり、正確性・完全性・将来の収益やコスト削減効果を保証するものではありません。当サイトの利用により生じた損害・紛争等について、運営者は一切の責任を負いません。
+      </p>
+      <p style="margin:0; font-size:12px; color:#94a3b8;">
+        &copy; 2026 AI Agency &amp; Automation ROI Calculator. All data is processed locally in your browser.
+      </p>
+    </div>
+  </footer>
+
+  <!-- モーダル1：A4ワンページ提案書プレビュー＆印刷/PDF保存 -->
+  <div class="modal-backdrop" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="propModalTitle">
+    <div class="modal-panel">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <strong id="propModalTitle" data-i18n="modal_prop_guide">📄 A4ワンページ提案書プレビュー（そのまま印刷またはPDF保存できます）</strong>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnPrintProposal" class="btn btn-primary btn-sm" data-i18n="btn_print_pdf">🖨️ 印刷 / PDF保存</button>
+          <button type="button" id="btnCloseProposal" class="btn btn-sm" data-i18n="btn_close">✕ 閉じる</button>
+        </div>
+      </div>
+
+      <div class="proposal-sheet" id="proposalSheetArea">
+        <div class="proposal-header">
+          <div class="proposal-issuer" id="propIssuerOutput"></div>
+          <div class="proposal-title-block">
+            <h2 data-i18n="prop_doc_title">AI・業務効率化 導入ROI試算ご提案書</h2>
+            <div style="font-size:12px; color:#475569;" id="propDateOutput"></div>
+            <div style="font-size:12px; font-weight:700; color:#1e3a8a;" id="propTaxNoteOutput"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px; font-size:14px;">
+          <strong data-i18n="prop_case_label">対象案件・プラン名：</strong>
+          <span id="propCaseNameOutput" style="font-weight:800;">--</span>
+        </div>
+
+        <table class="proposal-table">
+          <tbody>
+            <tr>
+              <th data-i18n="prop_row_cur">現状の月間対象業務コスト</th>
+              <td id="propCurCostOut">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_red">想定業務削減率 / 立ち上がり条件</th>
+              <td id="propRedCondOut">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_init">初期導入・設計費用（スポット）</th>
+              <td id="propInitFeeOut">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_monthly">月額運用・代行フィー</th>
+              <td id="propMonthlyFeeOut">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_added">創出される追加粗利・売上効果（月額）</th>
+              <td id="propAddedRevOut">--</td>
+            </tr>
+            <tr style="background:#eff6ff;">
+              <th data-i18n="prop_row_net">月間純メリット（削減＋創出－月額費）</th>
+              <td id="propMonthlyNetOut" style="font-weight:800; color:#1d4ed8; font-size:15px;">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_payback">初期投資の回収目安期間</th>
+              <td id="propPaybackOut" style="font-weight:800;">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_1yr">初年度（12ヶ月）累計純メリット</th>
+              <td id="prop1YrNetOut">--</td>
+            </tr>
+            <tr style="background:#f0fdfa;">
+              <th data-i18n="prop_row_3yr">3年間（36ヶ月）累計純メリット / ROI</th>
+              <td id="prop3YrNetOut" style="font-weight:800; color:#0f766e; font-size:15px;">--</td>
+            </tr>
+            <tr>
+              <th data-i18n="prop_row_loss">導入を半年（6ヶ月）先送りした場合の機会損失</th>
+              <td id="propLoss6MOut" style="color:#b91c1c; font-weight:700;">--</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:12px; font-size:11px; color:#475569; border-top:1px solid #cbd5e1; padding-top:8px;" data-i18n="prop_disclaimer">
+          ※本提案書の試算数値はヒアリング条件に基づくシミュレーション目安であり、将来の確定的な成果・削減額を保証するものではありません。本資料の利用に伴う判断・損害等について作成者およびツール運営者は一切の責任を負いません。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル2：2案件横並び比較モーダル -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="cmpModalTitle">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong id="cmpModalTitle" data-i18n="modal_cmp_title">⚖️ 保存済み2案件 横並び採算比較</strong>
+        <button type="button" id="btnCloseCompare" class="btn btn-sm" data-i18n="btn_close">✕ 閉じる</button>
+      </div>
+      <div class="table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const translations = {
+        ja: {
+          client_banner_text: "🔒 クライアント提示用モード ON（自社原価・粗利は非表示になっています）",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ クライアント提示モード: OFF",
+          btn_client_mode_on: "🔒 クライアント提示モード: ON",
+          btn_share: "🔗 知人・同僚に紹介する",
+          app_h1: "AI業務外注・代行コスト＆ROI採算プロ｜投資回収・粗利シミュレーター",
+          app_subtitle: "AI導入ROI計算・業務外注コスト削減・SNS運用代行の見積り粗利と投資回収期間を即時試算＆A4提案書出力",
+          sec_input_title: "1. 案件条件・コスト入力",
+          btn_sample: "✨ サンプル雛形を入力",
+          btn_clear: "🧹 入力クリア（初期化）",
+          lbl_project_name: "案件名・提案プラン名",
+          ph_project_name: "例：SNS運用＆AI自動応答代行プラン",
+          lbl_currency: "通貨・税表記設定",
+          tax_excl: "税別",
+          tax_incl: "税込",
+          tax_none: "税表記なし",
+          div_current_cost: "▼ クライアントの現状業務コスト（導入前）",
+          lbl_cur_hours: "月間の対象業務工数（時間/月）",
+          lbl_cur_rate: "担当者の実質時間単価（人件費）",
+          lbl_cur_other: "既存の外部委託・ツール月額費",
+          lbl_reduction_rate: "AI・外注による業務削減率（%）",
+          div_proposal_price: "▼ ご提案料金（クライアントお支払い額）",
+          lbl_prop_init: "初期導入・設計費用（スポット）",
+          lbl_prop_monthly: "月額運用・代行フィー（リテイナー）",
+          badge_internal: "🔒 自社原価管理（クライアント非表示）",
+          lbl_cost_init: "初期構築の自社原価（スポット）",
+          lbl_cost_dir: "月額：自社ディレクション人件費（固定）",
+          lbl_cost_tool: "月額：外部仕入・AIツール実費（変動）",
+          acc_details_title: "⚙️ 詳細オプション（立ち上がり期間・売上創出・時給換算・提案書発行元）",
+          helper_wage_title: "💡 実質時給 簡易換算ヘルパー（法定福利費1.15倍加味）",
+          lbl_helper_salary: "額面月給",
+          lbl_helper_hours: "月間所定労働時間",
+          btn_apply_wage: "単価欄に反映",
+          lbl_ramp_up: "導入立ち上がり期間（初月効果50%補正）",
+          ramp_0: "0ヶ月（初月から100%稼働）",
+          ramp_1: "1ヶ月（初月50%・2ヶ月目〜100%）",
+          ramp_2: "2ヶ月（1〜2ヶ月目50%補正）",
+          ramp_3: "3ヶ月（1〜3ヶ月目50%補正）",
+          lbl_added_rev: "創出される追加粗利・売上効果（月額/任意）",
+          lbl_issuer_info: "提案書の発行元情報（会社名・屋号・担当者・連絡先）",
+          ph_issuer_info: "例：株式会社AIパートナーズ / 担当：山田 太郎 / TEL: 03-0000-0000",
+          sec_history_title: "📁 保存済み案件履歴＆2案件比較",
+          btn_save_history: "＋ 現在の試算を保存",
+          btn_compare_2: "⚖️ チェックした2案件を比較",
+          btn_export_json: "⬇️ JSON保存",
+          btn_import_json: "⬆️ JSON復元",
+          sec_result_title: "2. ROI・投資回収シミュレーション結果",
+          kpi_monthly_net: "クライアント月間純メリット",
+          kpi_payback: "初期投資の回収期間",
+          kpi_3yr_net: "3年間（36ヶ月）累計純メリット",
+          kpi_our_profit: "自社粗利（初年度 / 月額）",
+          sub_1yr_net: "初年度純メリット:",
+          sub_3yr_roi: "3年ROI:",
+          sub_margin: "初年度粗利率:",
+          sub_max_monthly: "上限月額提案価格:",
+          sub_net_mo: "月間純メリット:",
+          sub_payback_short: "回収期間:",
+          btn_load: "読込",
+          lbl_ramp_short: "立ち上がり:",
+          unit_mo_short: "ヶ月",
+          untitled_project: "無題の案件",
+          msg_invalid_json: "JSONファイルの形式が正しくありません。",
+          loss_alert_title: "⚠️ 導入を1ヶ月先送りするごとの「機会損失コスト」",
+          loss_1m: "1ヶ月先送り損失",
+          loss_6m: "半年（6ヶ月）放置",
+          loss_12m: "1年（12ヶ月）放置",
+          rev_title: "🎯 目標回収月数から「上限の月額提案価格」を逆算",
+          rev_label: "目標回収月数:",
+          rev_unit: "ヶ月以内",
+          btn_apply_rev: "この月額を適用",
+          btn_open_proposal: "📄 A4提案書プレビュー＆印刷/PDF",
+          btn_copy_summary: "📋 提案サマリーをコピー",
+          plan3_title: "📊 3段階プラン（ライト / スタンダード / プレミアム）比較表",
+          btn_toggle_3plans: "展開 / 再同期",
+          plan3_hint: "※商談中に各プランの初期費・月額を直接書き換えて即座に回収期間を比較できます。",
+          th_item: "比較項目",
+          th_light: "ライト（梅）",
+          th_std: "スタンダード（竹）",
+          th_prem: "プレミアム（松）",
+          td_init: "初期導入費",
+          td_monthly: "月額フィー",
+          td_red: "想定削減率(%)",
+          td_net: "月間純メリット",
+          td_payback: "投資回収期間",
+          td_margin: "自社月額粗利",
+          disclaimer_result: "※免責事項：本ツールの試算結果・ROI・投資回収期間・粗利額は入力値に基づくシミュレーション目安であり、実際の導入成果や収益を保証するものではありません。本ツールの利用により生じた損害やトラブルについて運営者は一切の責任を負いません。",
+          art_h2_1: "AI導入 ROI 計算ツール＆業務外注コスト削減シミュレーションの活用ガイド",
+          art_p_1: "生成AIやRPA、SNS運用代行・業務外注サービスを法人クライアントへ提案する際、最も成約率を左右するのは「導入費用に対して何ヶ月で投資回収できるか（投資回収期間）」と「現状の人件費・外注費からどれだけコスト削減できるか」の客観的な数値提示です。本ツールは、AI代行・制作エージェンシー・業務改善コンサルタント・企業のDX推進担当者が、商談の場で即座にROI（投資対効果）と自社粗利を同時計算できる採算シミュレーターです。",
+          art_h3_logic: "1. 実務に即した計算ロジック（立ち上がり期間・売上創出・原価分離）",
+          art_li_1: "実質削減コストの算出：「月間業務工数 × 実質時間単価 × 削減率 ＋ 既存外注削減分」から、新しい月額代行フィーを差し引いた金額を月間純メリットとして算出します。詳細オプションでは、額面月給と所定労働時間から法定福利費（1.15倍目安）を含めた実質時給をワンタップで換算できます。",
+          art_li_2: "立ち上がり期間（ランプアップ補正）：AIツールや外注フローの導入初月は業務引き継ぎやプロンプト調整が発生するため、初月の削減効果を50%として初年度累計メリットおよび回収月数を現実的に補正できます。",
+          art_li_3: "攻めと守りの両面評価：コスト削減（守り）だけでなく、SNS運用代行やAI営業支援によって創出される「月間の追加粗利（攻め）」を合算できるため、経営層や社内稟議を通しやすい提案書を作成できます。",
+          art_li_4: "自社粗利の二段階管理とクライアント提示モード：自社原価を「ディレクション人件費（固定）」と「外部仕入・AIツール実費（変動）」に分けて粗利率を管理しつつ、商談中はワンタップで「クライアント提示用モード」に切り替えて原価情報を完全に隠すことができます。",
+          art_h2_faq: "よくある質問（FAQ）",
+          faq_q1: "Q1. 商談中にクライアントへ画面を見せても自社原価はバレませんか？",
+          faq_a1: "A. 画面上部の「クライアント提示モード」をONにすると、自社原価入力欄・自社粗利KPI・3段階プラン比較表の自社粗利行が即座に非表示になります。解除時には確認ダイアログが表示されるため、誤操作で原価が見える心配もありません。",
+          faq_q2: "Q2. 入力した案件データや発行元の会社情報は外部サーバーに送信されますか？",
+          faq_a2: "A. いいえ、一切送信されません。すべての計算処理とデータ保存（自動ドラフト保存・案件履歴・発行元情報）はお使いのブラウザ内のLocalStorageのみで完結します。オフライン環境や機密性の高い商談でも安心してご利用いただけます。",
+          faq_q3: "Q3. 提案書をPDFファイルとして保存したり、紙に印刷したりできますか？",
+          faq_a3: "A. はい。「A4提案書プレビュー＆印刷/PDF」ボタンからクライアント提出用の提案サマリーシートを表示し、印刷ボタンから「PDFに保存」を選択することで、不要なボタンや入力欄を除いた綺麗なA4縦1枚の提案書PDFを出力できます。",
+          faq_q4: "Q4. 外貨（米ドル・ユーロ・ウォンなど）での海外クライアント向け提案にも対応していますか？",
+          faq_a4: "A. はい。通貨切替（JPY / USD / EUR / GBP / KRW / CNY）と主要8言語（日本語・英語・中国語・韓国語・スペイン語・ポルトガル語・フランス語・ドイツ語）に対応しており、サンプル雛形ボタンも選択中の通貨スケールに合わせて自動調整されます。",
+          privacy_link: "プライバシーポリシー・免責事項",
+          footer_disclaimer: "【法的免責事項】当サイトが提供する計算結果およびシミュレーション数値は参考値であり、正確性・完全性・将来の収益やコスト削減効果を保証するものではありません。当サイトの利用により生じた損害・紛争等について、運営者は一切の責任を負いません。",
+          modal_prop_guide: "📄 A4ワンページ提案書プレビュー（そのまま印刷またはPDF保存できます）",
+          btn_print_pdf: "🖨️ 印刷 / PDF保存",
+          btn_close: "✕ 閉じる",
+          prop_doc_title: "AI・業務効率化 導入ROI試算ご提案書",
+          prop_case_label: "対象案件・プラン名：",
+          prop_row_cur: "現状の月間対象業務コスト",
+          prop_row_red: "想定業務削減率 / 立ち上がり条件",
+          prop_row_init: "初期導入・設計費用（スポット）",
+          prop_row_monthly: "月額運用・代行フィー",
+          prop_row_added: "創出される追加粗利・売上効果（月額）",
+          prop_row_net: "月間純メリット（削減＋創出－月額費）",
+          prop_row_payback: "初期投資の回収目安期間",
+          prop_row_1yr: "初年度（12ヶ月）累計純メリット",
+          prop_row_3yr: "3年間（36ヶ月）累計純メリット / ROI",
+          prop_row_loss: "導入を半年（6ヶ月）先送りした場合の機会損失",
+          prop_disclaimer: "※本提案書の試算数値はヒアリング条件に基づくシミュレーション目安であり、将来の確定的な成果・削減額を保証するものではありません。本資料の利用に伴う判断・損害等について作成者およびツール運営者は一切の責任を負いません。",
+          modal_cmp_title: "⚖️ 保存済み2案件 横並び採算比較",
+          msg_confirm_unlock: "クライアント提示用モードを解除しますか？（自社原価・粗利が画面に表示されます）",
+          msg_confirm_clear: "入力内容を初期状態にクリアしますか？",
+          msg_copied: "クリップボードにコピーしました！",
+          msg_saved: "案件履歴に保存しました！",
+          msg_select_2: "比較する案件を2つチェックしてください。",
+          msg_no_history: "保存済みの案件履歴はまだありません。",
+          unit_months: "ヶ月",
+          unit_immediate: "初月即回収（初期費0）",
+          unit_unrecoverable: "回収不可（月額赤字）",
+          share_title: "AI業務外注・代行コスト＆ROI採算プロ",
+          share_text: "AI導入・業務外注のROIや投資回収期間、自社粗利を即試算してA4提案書まで作れる無料ツール「AI業務外注・代行コスト＆ROI採算プロ」"
+        },
+        en: {
+          client_banner_text: "🔒 Client Presentation Mode ON (Internal costs & profit margins are hidden)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ Client Mode: OFF",
+          btn_client_mode_on: "🔒 Client Mode: ON",
+          btn_share: "🔗 Share Tool",
+          app_h1: "AI Agency & Automation ROI Calculator | Payback & Margin Simulator",
+          app_subtitle: "Calculate AI automation ROI, outsourcing cost savings, B2B retainer margins, payback period & export A4 proposals.",
+          sec_input_title: "1. Project Parameters & Costs",
+          btn_sample: "✨ Load Sample",
+          btn_clear: "🧹 Clear Inputs",
+          lbl_project_name: "Project / Proposal Plan Name",
+          ph_project_name: "e.g., AI Workflow & Social Media Retainer",
+          lbl_currency: "Currency & Tax Label",
+          tax_excl: "Excl. Tax",
+          tax_incl: "Incl. Tax",
+          tax_none: "No Tax Label",
+          div_current_cost: "▼ Client Current Operational Cost (Before)",
+          lbl_cur_hours: "Monthly Target Hours (hrs/mo)",
+          lbl_cur_rate: "Effective Hourly Labor Rate",
+          lbl_cur_other: "Current Vendor / Tool Monthly Cost",
+          lbl_reduction_rate: "Expected Workload Reduction (%)",
+          div_proposal_price: "▼ Proposed Agency Pricing (Client Fee)",
+          lbl_prop_init: "Initial Setup / Onboarding Fee",
+          lbl_prop_monthly: "Monthly Retainer / Management Fee",
+          badge_internal: "🔒 Internal Cost Control (Hidden in Client Mode)",
+          lbl_cost_init: "Internal Setup Cost (One-time)",
+          lbl_cost_dir: "Monthly Direction Labor Cost (Fixed)",
+          lbl_cost_tool: "Monthly External / AI API Cost (Variable)",
+          acc_details_title: "⚙️ Advanced Options (Ramp-up, Added Revenue, Hourly Helper, Issuer Info)",
+          helper_wage_title: "💡 Effective Hourly Rate Helper (1.15x Payroll Overhead)",
+          lbl_helper_salary: "Gross Monthly Salary",
+          lbl_helper_hours: "Monthly Working Hours",
+          btn_apply_wage: "Apply Rate",
+          lbl_ramp_up: "Ramp-up Period (50% efficiency in ramp months)",
+          ramp_0: "0 Months (100% from Month 1)",
+          ramp_1: "1 Month (50% in M1, 100% M2+)",
+          ramp_2: "2 Months (50% in M1-M2)",
+          ramp_3: "3 Months (50% in M1-M3)",
+          lbl_added_rev: "Added Gross Profit / Revenue Gain (Monthly, Optional)",
+          lbl_issuer_info: "Proposal Issuer Info (Company, Contact Name, Phone/Email)",
+          ph_issuer_info: "e.g., Apex AI Agency / John Doe / contact@example.com",
+          sec_history_title: "📁 Saved Cases & Side-by-Side Comparison",
+          btn_save_history: "+ Save Current Case",
+          btn_compare_2: "⚖️ Compare 2 Checked",
+          btn_export_json: "⬇️ Export JSON",
+          btn_import_json: "⬆️ Import JSON",
+          sec_result_title: "2. ROI & Payback Simulation Results",
+          kpi_monthly_net: "Client Net Monthly Benefit",
+          kpi_payback: "Initial Investment Payback",
+          kpi_3yr_net: "3-Year (36-Mo) Net Benefit",
+          kpi_our_profit: "Agency Gross Profit (Yr1 / Mo)",
+          sub_1yr_net: "1Yr Net:",
+          sub_3yr_roi: "3Yr ROI:",
+          sub_margin: "Yr1 Margin:",
+          sub_max_monthly: "Max Monthly Fee:",
+          sub_net_mo: "Net/Mo:",
+          sub_payback_short: "Payback:",
+          btn_load: "Load",
+          lbl_ramp_short: "Ramp-up:",
+          unit_mo_short: "m",
+          untitled_project: "Untitled Project",
+          msg_invalid_json: "Invalid JSON file.",
+          loss_alert_title: "⚠️ Cost of Delay (Opportunity Loss per Month Delayed)",
+          loss_1m: "1-Month Delay",
+          loss_6m: "6-Month Delay",
+          loss_12m: "12-Month Delay",
+          rev_title: "🎯 Reverse-Calculate Max Monthly Retainer from Target Payback",
+          rev_label: "Target Payback:",
+          rev_unit: "months",
+          btn_apply_rev: "Apply Monthly Fee",
+          btn_open_proposal: "📄 A4 Proposal Preview & Print/PDF",
+          btn_copy_summary: "📋 Copy Proposal Summary",
+          plan3_title: "📊 3-Tier Plan Comparison (Light / Standard / Premium)",
+          btn_toggle_3plans: "Expand / Sync",
+          plan3_hint: "*Edit setup or monthly fees directly in the table during live sales calls to recalculate instantly.",
+          th_item: "Metric",
+          th_light: "Light",
+          th_std: "Standard",
+          th_prem: "Premium",
+          td_init: "Setup Fee",
+          td_monthly: "Monthly Fee",
+          td_red: "Reduction (%)",
+          td_net: "Net Monthly Gain",
+          td_payback: "Payback Period",
+          td_margin: "Agency Mo. Profit",
+          disclaimer_result: "*Disclaimer: All ROI, payback period, and profit calculations are estimates for simulation purposes only and do not guarantee actual financial results. The operator assumes no liability for any damages arising from the use of this tool.",
+          art_h2_1: "Guide to AI Automation ROI Calculator & Outsourcing Cost Savings",
+          art_p_1: "When pitching AI automation, workflow optimization, or B2B agency retainers, closing deals depends on proving clear payback periods and net cost savings. This AI agency pricing and margin calculator empowers consultants, agencies, and DX leaders to model client ROI and internal agency margins simultaneously.",
+          art_h3_logic: "1. Practical Financial Modeling (Ramp-up, Revenue Upside & Split Costs)",
+          art_li_1: "Net Cost Savings: Calculates monthly labor and vendor savings minus the proposed monthly retainer, with a built-in hourly wage helper factoring 1.15x payroll overhead.",
+          art_li_2: "Ramp-up Adjustment: Accounts for onboarding learning curves by applying a 50% efficiency factor during initial ramp-up months.",
+          art_li_3: "Defensive & Offensive Value: Combines cost reductions with optional monthly gross profit gains generated by AI sales or marketing automation.",
+          art_li_4: "Split Agency Cost & Client Mode: Tracks fixed direction labor and variable AI tool costs separately, while one-tap Client Mode hides all internal margins during live screen-sharing.",
+          art_h2_faq: "Frequently Asked Questions (FAQ)",
+          faq_q1: "Q1. Can I safely share my screen with a client during a sales call?",
+          faq_a1: "A. Yes. Enabling Client Mode immediately hides internal cost fields, agency profit KPIs, and margin rows, and requires a confirmation prompt before turning off.",
+          faq_q2: "Q2. Is my client or pricing data uploaded to any external server?",
+          faq_a2: "A. No. All calculations, auto-drafts, saved cases, and issuer details are stored strictly in your browser's LocalStorage.",
+          faq_q3: "Q3. Can I export the proposal as a clean A4 PDF?",
+          faq_a3: "A. Yes. Click 'A4 Proposal Preview & Print/PDF' and select 'Save as PDF' in your browser print dialog to generate a single-page A4 proposal.",
+          faq_q4: "Q4. Does it support multiple currencies and languages for international clients?",
+          faq_a4: "A. Yes, it supports 6 major currencies (JPY, USD, EUR, GBP, KRW, CNY) and 8 languages with automatic currency scaling.",
+          privacy_link: "Privacy Policy & Disclaimer",
+          footer_disclaimer: "[Legal Disclaimer] Calculation results and simulations provided by this website are for reference only and do not guarantee accuracy or future financial outcomes. The operator assumes no liability for any loss or dispute arising from its use.",
+          modal_prop_guide: "📄 A4 One-Page Proposal Preview (Print or Save as PDF)",
+          btn_print_pdf: "🖨️ Print / Save PDF",
+          btn_close: "✕ Close",
+          prop_doc_title: "AI & Outsourcing ROI Simulation Proposal",
+          prop_case_label: "Project / Plan:",
+          prop_row_cur: "Current Monthly Operational Cost",
+          prop_row_red: "Target Reduction / Ramp-up",
+          prop_row_init: "Initial Setup Fee (One-time)",
+          prop_row_monthly: "Monthly Retainer Fee",
+          prop_row_added: "Added Monthly Gross Profit / Revenue",
+          prop_row_net: "Net Monthly Benefit",
+          prop_row_payback: "Estimated Payback Period",
+          prop_row_1yr: "First-Year (12-Mo) Net Benefit",
+          prop_row_3yr: "3-Year (36-Mo) Net Benefit / ROI",
+          prop_row_loss: "Opportunity Cost of 6-Month Delay",
+          prop_disclaimer: "*Figures in this proposal are simulation estimates based on preliminary inputs and do not guarantee exact financial results. Neither the creator nor tool operator assumes liability for decisions made based on this document.",
+          modal_cmp_title: "⚖️ Side-by-Side Comparison of 2 Saved Cases",
+          msg_confirm_unlock: "Turn OFF Client Presentation Mode? (Internal costs and margins will become visible)",
+          msg_confirm_clear: "Reset all inputs to default?",
+          msg_copied: "Copied to clipboard!",
+          msg_saved: "Saved to case history!",
+          msg_select_2: "Please check exactly 2 cases to compare.",
+          msg_no_history: "No saved cases yet.",
+          unit_months: " mos",
+          unit_immediate: "Immediate (0 setup fee)",
+          unit_unrecoverable: "N/A (Monthly deficit)",
+          share_title: "AI Agency & Automation ROI Calculator",
+          share_text: "Free AI automation ROI, payback period, and B2B agency margin calculator with A4 PDF proposal export:"
+        },
+        zh: {
+          client_banner_text: "🔒 客户演示模式已开启（内部成本与毛利已隐藏）",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ 客户演示模式: 关",
+          btn_client_mode_on: "🔒 客户演示模式: 开",
+          btn_share: "🔗 分享给同事/好友",
+          app_h1: "AI业务外包与代运营成本及ROI利润模拟器｜投资回收计算器",
+          app_subtitle: "即时测算AI导入ROI、业务外包降本增效、代运营报价毛利与投资回收期，支持A4提案书导出",
+          sec_input_title: "1. 项目条件与成本输入",
+          btn_sample: "✨ 填入示例模板",
+          btn_clear: "🧹 清空重置",
+          lbl_project_name: "项目名称 / 提案套餐名称",
+          ph_project_name: "例：社媒代运营与AI智能客服外包方案",
+          lbl_currency: "货币与含税标注",
+          tax_excl: "不含税",
+          tax_incl: "含税",
+          tax_none: "无税费标注",
+          div_current_cost: "▼ 客户当前业务成本（导入前）",
+          lbl_cur_hours: "每月目标业务工时（小时/月）",
+          lbl_cur_rate: "员工实际小时单价（人力成本）",
+          lbl_cur_other: "现有外包及软件月度费用",
+          lbl_reduction_rate: "AI/外包预计工时削减率（%）",
+          div_proposal_price: "▼ 报价方案（客户支付金额）",
+          lbl_prop_init: "初期搭建与实施费（一次性）",
+          lbl_prop_monthly: "月度运营与代管服务费",
+          badge_internal: "🔒 内部成本核算（客户模式自动隐藏）",
+          lbl_cost_init: "初期搭建内部成本（一次性）",
+          lbl_cost_dir: "月度：内部统筹人力成本（固定）",
+          lbl_cost_tool: "月度：外部采购与AI工具实费（变动）",
+          acc_details_title: "⚙️ 高级选项（磨合期・新增营收・时薪换算・提案落款设置）",
+          helper_wage_title: "💡 实际时薪简易换算器（含1.15倍社保福利系数）",
+          lbl_helper_salary: "税前月薪",
+          lbl_helper_hours: "月均工作小时数",
+          btn_apply_wage: "填入单价栏",
+          lbl_ramp_up: "导入磨合期（首月按50%效能折算）",
+          ramp_0: "0个月（首月即100%达效）",
+          ramp_1: "1个月（首月50%，次月起100%）",
+          ramp_2: "2个月（前2个月50%折算）",
+          ramp_3: "3个月（前3个月50%折算）",
+          lbl_added_rev: "新增毛利或营收贡献（每月/选填）",
+          lbl_issuer_info: "提案书落款信息（公司名称・负责人・联系方式）",
+          ph_issuer_info: "例：智创AI服务有限公司 / 负责人：张伟 / 电话：010-0000-0000",
+          sec_history_title: "📁 已保存项目历史与双方案对比",
+          btn_save_history: "＋ 保存当前测算",
+          btn_compare_2: "⚖️ 对比勾选的2个方案",
+          btn_export_json: "⬇️ 导出JSON",
+          btn_import_json: "⬆️ 恢复JSON",
+          sec_result_title: "2. ROI与投资回收模拟结果",
+          kpi_monthly_net: "客户月度净收益",
+          kpi_payback: "初期投资回收周期",
+          kpi_3yr_net: "3年（36个月）累计净收益",
+          kpi_our_profit: "我方毛利（首年 / 月度）",
+          sub_1yr_net: "首年净收益:",
+          sub_3yr_roi: "3年ROI:",
+          sub_margin: "首年毛利率:",
+          sub_max_monthly: "最高月度报价:",
+          sub_net_mo: "月净收益:",
+          sub_payback_short: "回收期:",
+          btn_load: "载入",
+          lbl_ramp_short: "磨合期:",
+          unit_mo_short: "个月",
+          untitled_project: "未命名项目",
+          msg_invalid_json: "JSON文件格式无效。",
+          loss_alert_title: "⚠️ 每推迟1个月导入产生的“机会损失成本”",
+          loss_1m: "推迟1个月损失",
+          loss_6m: "观望半年（6个月）",
+          loss_12m: "观望一年（12个月）",
+          rev_title: "🎯 根据目标回收月数反推“最高月度报价”",
+          rev_label: "目标回收期：",
+          rev_unit: "个月以内",
+          btn_apply_rev: "应用此月费",
+          btn_open_proposal: "📄 A4提案书预览与打印/PDF",
+          btn_copy_summary: "📋 复制提案摘要",
+          plan3_title: "📊 三档套餐（基础版 / 标准版 / 旗舰版）对比表",
+          btn_toggle_3plans: "展开 / 重新同步",
+          plan3_hint: "※洽谈中可直接修改表内初期费与月费，即时重新计算回收期。",
+          th_item: "对比项目",
+          th_light: "基础版",
+          th_std: "标准版",
+          th_prem: "旗舰版",
+          td_init: "初期导入费",
+          td_monthly: "月度服务费",
+          td_red: "预计削减率(%)",
+          td_net: "月度净收益",
+          td_payback: "投资回收期",
+          td_margin: "我方月度毛利",
+          disclaimer_result: "※免责声明：本工具的测算结果、ROI、投资回收期及毛利均为基于输入数据的模拟参考值，不构成对实际收益或降本效果的保证。因使用本工具产生的任何损失或纠纷，运营方概不负责。",
+          art_h2_1: "AI导入ROI计算与业务外包降本模拟工具使用指南",
+          art_p_1: "向企业客户提案生成式AI、RPA或社媒代运营服务时，决定成单率的关键在于清晰展示“几个月收回初期投资”以及“相比现有人力与外包成本能节省多少开支”。本工具专为AI服务商、代运营机构与企业DX负责人打造，可在洽谈现场同步核算客户ROI与我方毛利率。",
+          art_h3_logic: "1. 贴近实战的测算逻辑（磨合期・新增营收・成本分离）",
+          art_li_1: "实际削减成本核算：根据月度工时、实际时薪与削减率计算节省金额，内置1.15倍社保福利系数时薪换算器。",
+          art_li_2: "导入磨合期修正：考虑首月流程交接与调试成本，支持将磨合期效能按50%折算，使回收期预测更客观可信。",
+          art_li_3: "开源与节流双重评估：支持叠加AI营销或外包带来的月度新增毛利，助力客户内部审批立项。",
+          art_li_4: "内部毛利管控与客户演示模式：将内部成本拆分为固定统筹人力与变动AI工具费，一键开启演示模式即可隐藏所有内部成本。",
+          art_h2_faq: "常见问题（FAQ）",
+          faq_q1: "Q1. 洽谈时直接向客户展示屏幕，会泄露我方成本吗？",
+          faq_a1: "A. 开启顶部“客户演示模式”后，所有内部成本输入框与毛利数据将立即隐藏，且关闭时需二次确认，防止误触泄露。",
+          faq_q2: "Q2. 输入的报价数据与公司信息会上传至服务器吗？",
+          faq_a2: "A. 不会。所有计算与自动草稿保存均在您本地浏览器的LocalStorage中完成，安全可靠。",
+          faq_q3: "Q3. 可以将提案书保存为PDF或直接打印吗？",
+          faq_a3: "A. 可以。点击“A4提案书预览与打印/PDF”，在打印窗口中选择“另存为PDF”即可输出整洁的A4单页提案书。",
+          faq_q4: "Q4. 是否支持美元、欧元、日元等外币报价？",
+          faq_a4: "A. 支持6种主流货币与8种语言切换，示例模板会自动匹配所选货币的金额量级。",
+          privacy_link: "隐私政策与免责声明",
+          footer_disclaimer: "【法律免责声明】本网站提供的计算结果与模拟数据仅供参考，不保证其准确性或未来实际收益。因使用本网站导致的任何损失或争议，运营者不承担任何责任。",
+          modal_prop_guide: "📄 A4单页提案书预览（可直接打印或保存为PDF）",
+          btn_print_pdf: "🖨️ 打印 / 保存PDF",
+          btn_close: "✕ 关闭",
+          prop_doc_title: "AI与业务外包导入ROI测算提案书",
+          prop_case_label: "项目 / 套餐名称：",
+          prop_row_cur: "当前月度目标业务成本",
+          prop_row_red: "预计削减率 / 磨合期条件",
+          prop_row_init: "初期搭建与实施费（一次性）",
+          prop_row_monthly: "月度运营与代管服务费",
+          prop_row_added: "新增月度毛利 / 营收贡献",
+          prop_row_net: "月度净收益（节省＋增收－月费）",
+          prop_row_payback: "预计投资回收周期",
+          prop_row_1yr: "首年（12个月）累计净收益",
+          prop_row_3yr: "3年（36个月）累计净收益 / ROI",
+          prop_row_loss: "推迟半年（6个月）导入的机会损失",
+          prop_disclaimer: "※本提案书数据基于初步沟通条件模拟测算，不作为最终收益承诺。因使用本文件产生的决策风险与损失，制作方及工具运营方不承担法律责任。",
+          modal_cmp_title: "⚖️ 已保存双方案横向对比",
+          msg_confirm_unlock: "确定关闭客户演示模式吗？（内部成本与毛利将重新显示）",
+          msg_confirm_clear: "确定清空当前所有输入内容吗？",
+          msg_copied: "已复制到剪贴板！",
+          msg_saved: "已保存至历史记录！",
+          msg_select_2: "请勾选2个要对比的方案。",
+          msg_no_history: "暂无已保存的方案记录。",
+          unit_months: "个月",
+          unit_immediate: "首月即回本（无初期费）",
+          unit_unrecoverable: "无法回本（月度亏损）",
+          share_title: "AI业务外包与代运营成本及ROI利润模拟器",
+          share_text: "推荐一款免费测算AI导入ROI、投资回收期与代理商毛利并生成A4提案书的实用工具："
+        },
+        ko: {
+          client_banner_text: "🔒 고객 프레젠테이션 모드 ON (자사 원가 및 마진이 숨겨집니다)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ 고객 제시 모드: OFF",
+          btn_client_mode_on: "🔒 고객 제시 모드: ON",
+          btn_share: "🔗 동료에게 공유하기",
+          app_h1: "AI 업무 외주·대행 비용 및 ROI 채산 프로｜투자회수·마진 시뮬레이터",
+          app_subtitle: "AI 도입 ROI 계산, 업무 외주 비용 절감, SNS 대행 견적 마진 및 투자회수기간 즉시 산출 & A4 제안서 출력",
+          sec_input_title: "1. 프로젝트 조건 및 비용 입력",
+          btn_sample: "✨ 샘플 양식 입력",
+          btn_clear: "🧹 입력 초기화",
+          lbl_project_name: "프로젝트 / 제안 플랜명",
+          ph_project_name: "예: SNS 운영 및 AI 자동응대 대행 플랜",
+          lbl_currency: "통화 및 세금 표기 설정",
+          tax_excl: "부가세 별도",
+          tax_incl: "부가세 포함",
+          tax_none: "세금 표기 없음",
+          div_current_cost: "▼ 고객사의 현재 업무 비용 (도입 전)",
+          lbl_cur_hours: "월간 대상 업무 공수 (시간/월)",
+          lbl_cur_rate: "담당자 실질 시간당 단가 (인건비)",
+          lbl_cur_other: "기존 외부 위탁·툴 월간 비용",
+          lbl_reduction_rate: "AI·외주를 통한 업무 절감률 (%)",
+          div_proposal_price: "▼ 제안 요금 (고객 지불 금액)",
+          lbl_prop_init: "초기 도입·설계 비용 (일시불)",
+          lbl_prop_monthly: "월간 운영·대행 수수료 (리테이너)",
+          badge_internal: "🔒 자사 원가 관리 (고객 제시 모드 시 자동 숨김)",
+          lbl_cost_init: "초기 구축 자사 원가 (일시불)",
+          lbl_cost_dir: "월간: 자사 디렉팅 인건비 (고정)",
+          lbl_cost_tool: "월간: 외부 매입·AI 툴 실비 (변동)",
+          acc_details_title: "⚙️ 상세 옵션 (안정화 기간·매출 창출·시급 환산·제안서 발행처)",
+          helper_wage_title: "💡 실질 시급 간편 환산기 (4대보험 등 1.15배 반영)",
+          lbl_helper_salary: "세전 월급",
+          lbl_helper_hours: "월 소정근로시간",
+          btn_apply_wage: "단가란에 반영",
+          lbl_ramp_up: "도입 안정화 기간 (초기 월 50% 효율 보정)",
+          ramp_0: "0개월 (첫 달부터 100% 가동)",
+          ramp_1: "1개월 (첫 달 50%, 2개월째부터 100%)",
+          ramp_2: "2개월 (1~2개월째 50% 보정)",
+          ramp_3: "3개월 (1~3개월째 50% 보정)",
+          lbl_added_rev: "창출되는 추가 매출·이익 효과 (월간/선택)",
+          lbl_issuer_info: "제안서 발행처 정보 (회사명·담당자·연락처)",
+          ph_issuer_info: "예: 주식회사 AI파트너스 / 담당: 김민수 / TEL: 02-0000-0000",
+          sec_history_title: "📁 저장된 안건 이력 및 2개 안건 비교",
+          btn_save_history: "＋ 현재 시산 저장",
+          btn_compare_2: "⚖️ 선택한 2개 안건 비교",
+          btn_export_json: "⬇️ JSON 저장",
+          btn_import_json: "⬆️ JSON 복원",
+          sec_result_title: "2. ROI 및 투자회수 시뮬레이션 결과",
+          kpi_monthly_net: "고객 월간 순이익(절감액)",
+          kpi_payback: "초기 투자 회수 기간",
+          kpi_3yr_net: "3년간 (36개월) 누적 순이익",
+          kpi_our_profit: "자사 매출총이익 (첫해 / 월간)",
+          sub_1yr_net: "첫해 순이익:",
+          sub_3yr_roi: "3년 ROI:",
+          sub_margin: "첫해 이익률:",
+          sub_max_monthly: "상한 월간 제안가:",
+          sub_net_mo: "월 순혜택:",
+          sub_payback_short: "회수기간:",
+          btn_load: "불러오기",
+          lbl_ramp_short: "안정화:",
+          unit_mo_short: "개월",
+          untitled_project: "제목 없는 프로젝트",
+          msg_invalid_json: "올바르지 않은 JSON 파일입니다.",
+          loss_alert_title: "⚠️ 도입을 1개월 미룰 때마다 발생하는 '기회손실 비용'",
+          loss_1m: "1개월 지연 손실",
+          loss_6m: "반년 (6개월) 방치",
+          loss_12m: "1년 (12개월) 방치",
+          rev_title: "🎯 목표 회수 개월 수로 '적정 월간 제안가' 역산",
+          rev_label: "목표 회수 기간:",
+          rev_unit: "개월 이내",
+          btn_apply_rev: "이 월간 요금 적용",
+          btn_open_proposal: "📄 A4 제안서 미리보기 및 인쇄/PDF",
+          btn_copy_summary: "📋 제안 요약 복사",
+          plan3_title: "📊 3단계 플랜 (라이트 / 스탠다드 / 프리미엄) 비교표",
+          btn_toggle_3plans: "펼치기 / 재동기화",
+          plan3_hint: "※미팅 중 각 플랜의 초기비와 월간 요금을 직접 수정하여 즉시 회수 기간을 비교할 수 있습니다.",
+          th_item: "비교 항목",
+          th_light: "라이트",
+          th_std: "스탠다드",
+          th_prem: "프리미엄",
+          td_init: "초기 도입비",
+          td_monthly: "월간 수수료",
+          td_red: "예상 절감률(%)",
+          td_net: "월간 순혜택",
+          td_payback: "투자 회수 기간",
+          td_margin: "자사 월간 이익",
+          disclaimer_result: "※면책조항: 본 도구의 시산 결과, ROI, 투자회수기간 및 이익 금액은 입력값에 기반한 시뮬레이션 참고치이며 실제 도입 성과나 수익을 보장하지 않습니다. 본 도구 이용으로 발생한 손해나 분쟁에 대해 운영자는 일체의 책임을 지지 않습니다.",
+          art_h2_1: "AI 도입 ROI 계산기 및 업무 외주 비용 절감 시뮬레이션 활용 가이드",
+          art_p_1: "생성형 AI, RPA, SNS 운영 대행 서비스를 기업 고객에게 제안할 때 성약률을 높이는 핵심은 '몇 개월 만에 초기 투자를 회수할 수 있는지'와 '기존 인건비 대비 얼마나 절감되는지'를 수치로 입증하는 것입니다. 본 도구는 미팅 현장에서 고객 ROI와 자사 마진을 동시에 산출할 수 있는 전문 시뮬레이터입니다.",
+          art_h3_logic: "1. 실무 중심 계산 로직 (안정화 기간·매출 창출·원가 분리)",
+          art_li_1: "실질 절감 비용 산출: 월간 업무 공수와 실질 시급, 절감률을 바탕으로 월간 순혜택을 계산하며, 1.15배 간접노무비를 반영한 시급 환산기를 지원합니다.",
+          art_li_2: "도입 안정화 기간 보정: 도입 초기 인수인계 및 프롬프트 조정 기간을 감안하여 첫 달 효율을 50%로 보정할 수 있습니다.",
+          art_li_3: "비용 절감과 매출 증대 동시 반영: 단순 비용 절감뿐 아니라 AI 영업·마케팅 지원으로 창출되는 월간 추가 이익을 합산할 수 있습니다.",
+          art_li_4: "자사 원가 분리 관리 및 고객 제시 모드: 고정 디렉팅 인건비와 변동 AI 툴 비용을 분리 관리하며, 원탭으로 고객 제시 모드를 켜서 자사 원가를 숨길 수 있습니다.",
+          art_h2_faq: "자주 묻는 질문 (FAQ)",
+          faq_q1: "Q1. 미팅 중 고객에게 화면을 보여줄 때 자사 원가가 노출되지 않나요?",
+          faq_a1: "A. 상단의 '고객 제시 모드'를 켜면 자사 원가 입력란과 이익 지표가 즉시 숨겨지며, 해제 시 확인 창이 표시되어 안전합니다.",
+          faq_q2: "Q2. 입력한 견적 데이터나 회사 정보가 외부 서버로 전송되나요?",
+          faq_a2: "A. 아니요. 모든 계산과 자동 임시저장은 사용자의 브라우저 내 LocalStorage에만 저장되며 외부로 전송되지 않습니다.",
+          faq_q3: "Q3. 제안서를 PDF 파일로 저장하거나 인쇄할 수 있나요?",
+          faq_a3: "A. 네. 'A4 제안서 미리보기 및 인쇄/PDF' 버튼을 누른 뒤 인쇄 창에서 'PDF로 저장'을 선택하면 깔끔한 A4 1페이지 제안서를 출력할 수 있습니다.",
+          faq_q4: "Q4. 달러, 엔화, 유로 등 해외 고객 대상 외화 견적도 지원하나요?",
+          faq_a4: "A. 네. 6개 주요 통화와 8개 언어를 지원하며 샘플 입력 버튼도 선택한 통화 단위에 맞춰 자동 조정됩니다.",
+          privacy_link: "개인정보처리방침 및 면책조항",
+          footer_disclaimer: "[법적 면책조항] 본 사이트가 제공하는 계산 결과 및 시뮬레이션 수치는 참고용이며 정확성이나 향후 수익을 보장하지 않습니다. 본 사이트 이용으로 발생한 손해 및 분쟁에 대해 운영자는 책임을 지지 않습니다.",
+          modal_prop_guide: "📄 A4 원페이지 제안서 미리보기 (인쇄 또는 PDF 저장 가능)",
+          btn_print_pdf: "🖨️ 인쇄 / PDF 저장",
+          btn_close: "✕ 닫기",
+          prop_doc_title: "AI·업무 효율화 도입 ROI 시산 제안서",
+          prop_case_label: "대상 프로젝트 / 플랜명:",
+          prop_row_cur: "현재 월간 대상 업무 비용",
+          prop_row_red: "예상 업무 절감률 / 안정화 조건",
+          prop_row_init: "초기 도입·설계 비용 (일시불)",
+          prop_row_monthly: "월간 운영·대행 수수료",
+          prop_row_added: "창출되는 추가 이익·매출 효과 (월간)",
+          prop_row_net: "월간 순혜택 (절감＋창출－월간요금)",
+          prop_row_payback: "초기 투자 회수 예상 기간",
+          prop_row_1yr: "첫해 (12개월) 누적 순혜택",
+          prop_row_3yr: "3년간 (36개월) 누적 순혜택 / ROI",
+          prop_row_loss: "도입을 반년 (6개월) 지연할 경우의 기회손실",
+          prop_disclaimer: "※본 제안서의 시산 수치는 사전 미팅 조건에 기반한 시뮬레이션 참고치이며 확정적인 성과를 보장하지 않습니다. 본 자료 활용에 따른 판단 및 손해에 대해 작성자와 도구 운영자는 책임을 지지 않습니다.",
+          modal_cmp_title: "⚖️ 저장된 2개 안건 나란히 비교",
+          msg_confirm_unlock: "고객 제시 모드를 해제하시겠습니까? (자사 원가와 이익이 화면에 표시됩니다)",
+          msg_confirm_clear: "입력 내용을 초기 상태로 지우시겠습니까?",
+          msg_copied: "클립보드에 복사되었습니다!",
+          msg_saved: "안건 이력에 저장되었습니다!",
+          msg_select_2: "비교할 안건 2개를 체크해 주세요.",
+          msg_no_history: "저장된 안건 이력이 아직 없습니다.",
+          unit_months: "개월",
+          unit_immediate: "첫 달 즉시 회수 (초기비 0)",
+          unit_unrecoverable: "회수 불가 (월간 적자)",
+          share_title: "AI 업무 외주·대행 비용 및 ROI 채산 프로",
+          share_text: "AI 도입 및 업무 외주 ROI, 투자회수기간, 자사 마진을 즉시 계산하고 A4 제안서까지 출력하는 무료 툴:"
+        },
+es: {
+          client_banner_text: "🔒 Modo Presentación a Cliente ACTIVADO (Costos internos y márgenes ocultos)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ Modo Cliente: OFF",
+          btn_client_mode_on: "🔒 Modo Cliente: ON",
+          btn_share: "🔗 Compartir herramienta",
+          app_h1: "Calculadora de ROI de IA y Externalización B2B | Retorno y Margen",
+          app_subtitle: "Calcule el ROI de automatización con IA, ahorro en subcontratación, margen de agencia, periodo de recuperación y exporte propuestas A4.",
+          sec_input_title: "1. Parámetros del Proyecto y Costos",
+          btn_sample: "✨ Cargar Ejemplo",
+          btn_clear: "🧹 Limpiar Campos",
+          lbl_project_name: "Nombre del Proyecto / Plan",
+          ph_project_name: "ej., Automatización IA y Gestión de Redes Sociales",
+          lbl_currency: "Moneda y Etiqueta de Impuestos",
+          tax_excl: "Sin IVA / Imp.",
+          tax_incl: "Con IVA / Imp.",
+          tax_none: "Sin etiqueta fiscal",
+          div_current_cost: "▼ Costo Operativo Actual del Cliente (Antes)",
+          lbl_cur_hours: "Horas Mensuales Dedicadas (hrs/mes)",
+          lbl_cur_rate: "Tarifa Horaria Efectiva del Personal",
+          lbl_cur_other: "Costo Mensual Actual de Proveedores / Software",
+          lbl_reduction_rate: "Reducción Estimada de Carga Laboral (%)",
+          div_proposal_price: "▼ Tarifas Propuestas al Cliente",
+          lbl_prop_init: "Tarifa Inicial de Implementación (Única)",
+          lbl_prop_monthly: "Fee Mensual de Gestión / Retainer",
+          badge_internal: "🔒 Control de Costos Internos (Oculto en Modo Cliente)",
+          lbl_cost_init: "Costo Interno de Implementación (Único)",
+          lbl_cost_dir: "Mensual: Mano de Obra Dirección Interna (Fijo)",
+          lbl_cost_tool: "Mensual: APIs de IA / Terceros (Variable)",
+          acc_details_title: "⚙️ Opciones Avanzadas (Rampa de Inicio, Ingresos Extra, Tarifa Horaria, Emisor)",
+          helper_wage_title: "💡 Calculadora de Tarifa Horaria Real (Factor cargas 1.15x)",
+          lbl_helper_salary: "Salario Mensual Bruto",
+          lbl_helper_hours: "Horas Laborales al Mes",
+          btn_apply_wage: "Aplicar Tarifa",
+          lbl_ramp_up: "Periodo de Adaptación (50% eficacia en meses iniciales)",
+          ramp_0: "0 Meses (100% desde el Mes 1)",
+          ramp_1: "1 Mes (50% Mes 1, 100% Mes 2+)",
+          ramp_2: "2 Meses (50% en Meses 1-2)",
+          ramp_3: "3 Meses (50% en Meses 1-3)",
+          lbl_added_rev: "Margen Bruto / Ingresos Extra Generados (Mensual, Opcional)",
+          lbl_issuer_info: "Datos del Emisor de la Propuesta (Empresa, Contacto, Teléfono/Email)",
+          ph_issuer_info: "ej., Agencia IA Soluciones / Carlos Ruiz / contacto@ejemplo.com",
+          sec_history_title: "📁 Historial Guardado y Comparación de 2 Casos",
+          btn_save_history: "+ Guardar Simulación",
+          btn_compare_2: "⚖️ Comparar 2 Marcados",
+          btn_export_json: "⬇️ Exportar JSON",
+          btn_import_json: "⬆️ Importar JSON",
+          sec_result_title: "2. Resultados de Simulación de ROI y Recuperación",
+          kpi_monthly_net: "Beneficio Neto Mensual del Cliente",
+          kpi_payback: "Periodo de Recuperación (Payback)",
+          kpi_3yr_net: "Beneficio Neto Acumulado a 3 Años (36m)",
+          kpi_our_profit: "Margen Bruto Agencia (Año 1 / Mes)",
+          sub_1yr_net: "Neto Año 1:",
+          sub_3yr_roi: "ROI 3 Años:",
+          sub_margin: "Margen Año 1:",
+          sub_max_monthly: "Fee Mensual Máximo:",
+          sub_net_mo: "Neto/Mes:",
+          sub_payback_short: "Recuperación:",
+          btn_load: "Cargar",
+          lbl_ramp_short: "Adaptación:",
+          unit_mo_short: "m",
+          untitled_project: "Proyecto sin título",
+          msg_invalid_json: "Archivo JSON no válido.",
+          loss_alert_title: "⚠️ Costo de Oportunidad por Retrasar la Implementación",
+          loss_1m: "Retraso de 1 Mes",
+          loss_6m: "Retraso de 6 Meses",
+          loss_12m: "Retraso de 12 Meses",
+          rev_title: "🎯 Calcular Fee Mensual Máximo según Meses Objetivo de Payback",
+          rev_label: "Payback Objetivo:",
+          rev_unit: "meses",
+          btn_apply_rev: "Aplicar Fee Mensual",
+          btn_open_proposal: "📄 Vista Previa Propuesta A4 e Imprimir/PDF",
+          btn_copy_summary: "📋 Copiar Resumen de Propuesta",
+          plan3_title: "📊 Comparativa de 3 Planes (Básico / Estándar / Premium)",
+          btn_toggle_3plans: "Expandir / Sincronizar",
+          plan3_hint: "*Edite precios iniciales o mensuales directamente en la tabla durante la reunión para recalcular al instante.",
+          th_item: "Concepto",
+          th_light: "Básico",
+          th_std: "Estándar",
+          th_prem: "Premium",
+          td_init: "Implementación",
+          td_monthly: "Fee Mensual",
+          td_red: "Reducción (%)",
+          td_net: "Beneficio Neto/Mes",
+          td_payback: "Recuperación",
+          td_margin: "Margen Mensual",
+          disclaimer_result: "*Aviso legal: Todos los cálculos de ROI, recuperación y márgenes son estimaciones de simulación y no garantizan resultados financieros reales. El operador no asume responsabilidad por daños derivados del uso de esta herramienta.",
+          art_h2_1: "Guía de Uso: Calculadora de ROI de IA y Ahorro en Externalización",
+          art_p_1: "Al presentar servicios de automatización con IA, RPA o gestión de redes sociales a clientes B2B, cerrar ventas depende de demostrar en cuántos meses se recupera la inversión inicial y cuánto ahorro neto se logra frente al costo laboral actual.",
+          art_h3_logic: "1. Modelado Financiero Práctico (Rampa, Ingresos Extra y Costos Separados)",
+          art_li_1: "Ahorro Neto Real: Calcula el ahorro mensual en horas y proveedores menos el fee mensual propuesto, incluyendo un asistente de tarifa horaria con factor 1.15x.",
+          art_li_2: "Ajuste de Rampa Inicial: Aplica un 50% de eficiencia durante los meses iniciales de adaptación para proyecciones realistas.",
+          art_li_3: "Valor Defensivo y Ofensivo: Combina reducción de costos con ganancias mensuales adicionales generadas por ventas o marketing con IA.",
+          art_li_4: "Gestión de Costos Internos y Modo Cliente: Separa mano de obra fija y costos variables de API, ocultándolos con un clic al compartir pantalla.",
+          art_h2_faq: "Preguntas Frecuentes (FAQ)",
+          faq_q1: "Q1. ¿Puedo compartir mi pantalla con el cliente sin revelar mis costos internos?",
+          faq_a1: "A. Sí. Al activar el 'Modo Cliente', se ocultan todos los campos de costos internos y márgenes, solicitando confirmación antes de desactivarlo.",
+          faq_q2: "Q2. ¿Los datos ingresados se envían a algún servidor externo?",
+          faq_a2: "A. No. Todos los cálculos y datos guardados permanecen exclusivamente en el almacenamiento local (LocalStorage) de su navegador.",
+          faq_q3: "Q3. ¿Puedo exportar la propuesta en formato PDF A4?",
+          faq_a3: "A. Sí. Haga clic en 'Vista Previa Propuesta A4' y seleccione 'Guardar como PDF' en el diálogo de impresión.",
+          faq_q4: "Q4. ¿Admite múltiples monedas e idiomas para clientes internacionales?",
+          faq_a4: "A. Sí, soporta 6 divisas principales y 8 idiomas con ajuste automático de escala monetaria.",
+          privacy_link: "Política de Privacidad y Aviso Legal",
+          footer_disclaimer: "[Aviso Legal] Los resultados y simulaciones de este sitio son solo de referencia y no garantizan exactitud ni resultados financieros futuros. El operador no asume ninguna responsabilidad por pérdidas o disputas derivadas de su uso.",
+          modal_prop_guide: "📄 Vista Previa de Propuesta A4 (Imprimir o Guardar como PDF)",
+          btn_print_pdf: "🖨️ Imprimir / Guardar PDF",
+          btn_close: "✕ Cerrar",
+          prop_doc_title: "Propuesta de Simulación de ROI de IA y Externalización",
+          prop_case_label: "Proyecto / Plan:",
+          prop_row_cur: "Costo Operativo Mensual Actual",
+          prop_row_red: "Reducción Estimada / Periodo de Adaptación",
+          prop_row_init: "Tarifa Inicial de Implementación (Única)",
+          prop_row_monthly: "Fee Mensual de Gestión",
+          prop_row_added: "Margen Bruto / Ingresos Adicionales Mensuales",
+          prop_row_net: "Beneficio Neto Mensual",
+          prop_row_payback: "Periodo Estimado de Recuperación",
+          prop_row_1yr: "Beneficio Neto Primer Año (12 Meses)",
+          prop_row_3yr: "Beneficio Neto a 3 Años (36 Meses) / ROI",
+          prop_row_loss: "Costo de Oportunidad por Retraso de 6 Meses",
+          prop_disclaimer: "*Las cifras de esta propuesta son estimaciones basadas en datos preliminares y no garantizan resultados exactos. Ni el autor ni el operador asumen responsabilidad por decisiones tomadas con base en este documento.",
+          modal_cmp_title: "⚖️ Comparación Paralela de 2 Casos Guardados",
+          msg_confirm_unlock: "¿Desactivar el Modo Cliente? (Los costos internos y márgenes volverán a ser visibles)",
+          msg_confirm_clear: "¿Restablecer todos los campos a sus valores iniciales?",
+          msg_copied: "¡Copiado al portapapeles!",
+          msg_saved: "¡Guardado en el historial!",
+          msg_select_2: "Seleccione exactamente 2 casos para comparar.",
+          msg_no_history: "Aún no hay casos guardados.",
+          unit_months: " meses",
+          unit_immediate: "Inmediato (costo inicial 0)",
+          unit_unrecoverable: "No recuperable (déficit mensual)",
+          share_title: "Calculadora de ROI de IA y Externalización B2B",
+          share_text: "Herramienta gratuita para calcular ROI de IA, periodo de recuperación, margen de agencia y exportar propuestas en PDF A4:"
+        },
+        pt: {
+          client_banner_text: "🔒 Modo Apresentação ao Cliente ATIVO (Custos internos e margens ocultos)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ Modo Cliente: OFF",
+          btn_client_mode_on: "🔒 Modo Cliente: ON",
+          btn_share: "🔗 Compartilhar ferramenta",
+          app_h1: "Calculadora de ROI de IA e Terceirização B2B | Payback e Margem",
+          app_subtitle: "Calcule o ROI de automação com IA, economia com terceirização, margem de agência, tempo de retorno e exporte propostas em A4.",
+          sec_input_title: "1. Parâmetros do Projeto e Custos",
+          btn_sample: "✨ Carregar Exemplo",
+          btn_clear: "🧹 Limpar Campos",
+          lbl_project_name: "Nome do Projeto / Plano",
+          ph_project_name: "ex.: Automação com IA e Gestão de Redes Sociais",
+          lbl_currency: "Moeda e Rótulo de Impostos",
+          tax_excl: "Sem Impostos",
+          tax_incl: "Com Impostos",
+          tax_none: "Sem rótulo fiscal",
+          div_current_cost: "▼ Custo Operacional Atual do Cliente (Antes)",
+          lbl_cur_hours: "Horas Mensais Dedicadas (hrs/mês)",
+          lbl_cur_rate: "Custo Horário Efetivo do Colaborador",
+          lbl_cur_other: "Custo Mensal Atual de Fornecedores / Ferramentas",
+          lbl_reduction_rate: "Redução Estimada de Carga Horária (%)",
+          div_proposal_price: "▼ Preços Propostos ao Cliente",
+          lbl_prop_init: "Taxa Inicial de Implementação (Única)",
+          lbl_prop_monthly: "Mensalidade de Gestão / Retainer",
+          badge_internal: "🔒 Controle de Custos Internos (Oculto no Modo Cliente)",
+          lbl_cost_init: "Custo Interno de Implementação (Único)",
+          lbl_cost_dir: "Mensal: Mão de Obra Direção Interna (Fixo)",
+          lbl_cost_tool: "Mensal: APIs de IA / Terceiros (Variável)",
+          acc_details_title: "⚙️ Opções Avançadas (Rampa Inicial, Receita Extra, Valor Hora, Emissor)",
+          helper_wage_title: "💡 Calculadora de Valor Hora Real (Fator encargos 1.15x)",
+          lbl_helper_salary: "Salário Mensal Bruto",
+          lbl_helper_hours: "Horas Trabalhadas no Mês",
+          btn_apply_wage: "Aplicar Valor",
+          lbl_ramp_up: "Período de Adaptação (50% de eficiência nos meses iniciais)",
+          ramp_0: "0 Meses (100% desde o Mês 1)",
+          ramp_1: "1 Mês (50% no Mês 1, 100% Mês 2+)",
+          ramp_2: "2 Meses (50% nos Meses 1-2)",
+          ramp_3: "3 Meses (50% nos Meses 1-3)",
+          lbl_added_rev: "Margem Bruta / Receita Extra Gerada (Mensal, Opcional)",
+          lbl_issuer_info: "Dados do Emissor da Proposta (Empresa, Contato, Telefone/E-mail)",
+          ph_issuer_info: "ex.: Agência IA Brasil / João Silva / contato@exemplo.com",
+          sec_history_title: "📁 Histórico Salvo e Comparação de 2 Casos",
+          btn_save_history: "+ Salvar Simulação",
+          btn_compare_2: "⚖️ Comparar 2 Marcados",
+          btn_export_json: "⬇️ Exportar JSON",
+          btn_import_json: "⬆️ Importar JSON",
+          sec_result_title: "2. Resultados da Simulação de ROI e Payback",
+          kpi_monthly_net: "Benefício Líquido Mensal do Cliente",
+          kpi_payback: "Tempo de Retorno (Payback)",
+          kpi_3yr_net: "Benefício Líquido Acumulado em 3 Anos (36m)",
+          kpi_our_profit: "Lucro Bruto Agência (Ano 1 / Mês)",
+          sub_1yr_net: "Líquido Ano 1:",
+          sub_3yr_roi: "ROI 3 Anos:",
+          sub_margin: "Margem Ano 1:",
+          sub_max_monthly: "Mensalidade Máxima:",
+          sub_net_mo: "Líquido/Mês:",
+          sub_payback_short: "Payback:",
+          btn_load: "Carregar",
+          lbl_ramp_short: "Adaptação:",
+          unit_mo_short: "m",
+          untitled_project: "Projeto sem título",
+          msg_invalid_json: "Arquivo JSON inválido.",
+          loss_alert_title: "⚠️ Custo de Oportunidade por Atrasar a Implementação",
+          loss_1m: "Atraso de 1 Mês",
+          loss_6m: "Atraso de 6 Meses",
+          loss_12m: "Atraso de 12 Meses",
+          rev_title: "🎯 Calcular Mensalidade Máxima a partir do Payback Alvo",
+          rev_label: "Payback Alvo:",
+          rev_unit: "meses",
+          btn_apply_rev: "Aplicar Mensalidade",
+          btn_open_proposal: "📄 Pré-visualizar Proposta A4 e Imprimir/PDF",
+          btn_copy_summary: "📋 Copiar Resumo da Proposta",
+          plan3_title: "📊 Comparativo de 3 Planos (Básico / Padrão / Premium)",
+          btn_toggle_3plans: "Expandir / Sincronizar",
+          plan3_hint: "*Edite taxas iniciais ou mensalidades diretamente na tabela durante a reunião para recalcular na hora.",
+          th_item: "Item",
+          th_light: "Básico",
+          th_std: "Padrão",
+          th_prem: "Premium",
+          td_init: "Taxa Inicial",
+          td_monthly: "Mensalidade",
+          td_red: "Redução (%)",
+          td_net: "Benefício Líquido/Mês",
+          td_payback: "Payback",
+          td_margin: "Lucro Mensal Agência",
+          disclaimer_result: "*Aviso legal: Todos os cálculos de ROI, payback e lucros são estimativas para simulação e não garantem resultados financeiros reais. O operador não se responsabiliza por danos decorrentes do uso desta ferramenta.",
+          art_h2_1: "Guia de Uso: Calculadora de ROI de IA e Economia com Terceirização",
+          art_p_1: "Ao apresentar projetos de automação com IA, RPA ou gestão de redes sociais para empresas, fechar contratos depende de comprovar em quantos meses o investimento inicial se paga e qual a economia líquida mensal frente aos custos atuais.",
+          art_h3_logic: "1. Modelagem Financeira Prática (Rampa, Receita Extra e Custos Separados)",
+          art_li_1: "Economia Líquida Real: Calcula a economia mensal com horas e fornecedores menos a mensalidade proposta, com conversor de valor hora considerando encargos (1.15x).",
+          art_li_2: "Ajuste de Rampa Inicial: Aplica 50% de eficiência nos meses iniciais de adaptação para projeções mais realistas.",
+          art_li_3: "Valor Defensivo e Ofensivo: Combina redução de custos com ganhos mensais extras gerados por vendas ou marketing com IA.",
+          art_li_4: "Gestão de Custos Internos e Modo Cliente: Separa mão de obra fixa e custos variáveis de API, ocultando tudo com um toque ao compartilhar a tela.",
+          art_h2_faq: "Perguntas Frequentes (FAQ)",
+          faq_q1: "Q1. Posso compartilhar minha tela com o cliente sem revelar meus custos internos?",
+          faq_a1: "A. Sim. Ao ativar o 'Modo Cliente', todos os campos de custos internos e margens são ocultados imediatamente, exigindo confirmação para desativar.",
+          faq_q2: "Q2. Os dados inseridos são enviados para algum servidor externo?",
+          faq_a2: "A. Não. Todos os cálculos e dados salvos ficam armazenados exclusivamente no LocalStorage do seu navegador.",
+          faq_q3: "Q3. Posso exportar a proposta em PDF formato A4?",
+          faq_a3: "A. Sim. Clique em 'Pré-visualizar Proposta A4' e escolha 'Salvar como PDF' na janela de impressão.",
+          faq_q4: "Q4. Há suporte para moedas estrangeiras e múltiplos idiomas?",
+          faq_a4: "A. Sim, suporta 6 moedas principais e 8 idiomas com ajuste automático de escala monetária.",
+          privacy_link: "Política de Privacidade e Aviso Legal",
+          footer_disclaimer: "[Aviso Legal] Os resultados e simulações deste site são apenas para referência e não garantem precisão ou resultados financeiros futuros. O operador não assume responsabilidade por perdas ou disputas decorrentes do uso.",
+          modal_prop_guide: "📄 Pré-visualização de Proposta A4 (Imprimir ou Salvar como PDF)",
+          btn_print_pdf: "🖨️ Imprimir / Salvar PDF",
+          btn_close: "✕ Fechar",
+          prop_doc_title: "Proposta de Simulação de ROI de IA e Terceirização",
+          prop_case_label: "Projeto / Plano:",
+          prop_row_cur: "Custo Operacional Mensal Atual",
+          prop_row_red: "Redução Estimada / Período de Adaptação",
+          prop_row_init: "Taxa Inicial de Implementação (Única)",
+          prop_row_monthly: "Mensalidade de Gestão",
+          prop_row_added: "Margem Bruta / Receita Extra Mensal",
+          prop_row_net: "Benefício Líquido Mensal",
+          prop_row_payback: "Tempo Estimado de Retorno (Payback)",
+          prop_row_1yr: "Benefício Líquido no 1º Ano (12 Meses)",
+          prop_row_3yr: "Benefício Líquido em 3 Anos (36 Meses) / ROI",
+          prop_row_loss: "Custo de Oportunidade por Atraso de 6 Meses",
+          prop_disclaimer: "*Os valores desta proposta são estimativas baseadas em dados preliminares e não garantem resultados exatos. Nem o autor nem o operador assumem responsabilidade por decisões tomadas com base neste documento.",
+          modal_cmp_title: "⚖️ Comparação Lado a Lado de 2 Casos Salvos",
+          msg_confirm_unlock: "Desativar o Modo Cliente? (Os custos internos e margens voltarão a aparecer)",
+          msg_confirm_clear: "Redefinir todos os campos para os valores padrão?",
+          msg_copied: "Copiado para a área de transferência!",
+          msg_saved: "Salvo no histórico!",
+          msg_select_2: "Marque exatamente 2 casos para comparar.",
+          msg_no_history: "Nenhum caso salvo ainda.",
+          unit_months: " meses",
+          unit_immediate: "Imediato (taxa inicial 0)",
+          unit_unrecoverable: "Não recuperável (déficit mensal)",
+          share_title: "Calculadora de ROI de IA e Terceirização B2B",
+          share_text: "Ferramenta gratuita para calcular ROI de IA, payback, margem de agência e gerar propostas em PDF A4:"
+        },
+        fr: {
+          client_banner_text: "🔒 Mode Présentation Client ACTIVÉ (Coûts internes et marges masqués)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ Mode Client : OFF",
+          btn_client_mode_on: "🔒 Mode Client : ON",
+          btn_share: "🔗 Partager l'outil",
+          app_h1: "Calculateur ROI IA & Externalisation B2B | Retour & Marge",
+          app_subtitle: "Calculez le ROI de l'automatisation IA, les économies d'externalisation, la marge d'agence, le délai de récupération et exportez en PDF A4.",
+          sec_input_title: "1. Paramètres du Projet et Coûts",
+          btn_sample: "✨ Charger un Exemple",
+          btn_clear: "🧹 Réinitialiser",
+          lbl_project_name: "Nom du Projet / Offre",
+          ph_project_name: "ex. : Automatisation IA & Gestion Réseaux Sociaux",
+          lbl_currency: "Devise et Mention TVA",
+          tax_excl: "HT (Hors Taxes)",
+          tax_incl: "TTC",
+          tax_none: "Sans mention fiscale",
+          div_current_cost: "▼ Coût Opérationnel Actuel du Client (Avant)",
+          lbl_cur_hours: "Volume Horaire Mensuel Ciblé (h/mois)",
+          lbl_cur_rate: "Coût Horaire Chargé du Personnel",
+          lbl_cur_other: "Coût Mensuel Actuel Prestataires / Outils",
+          lbl_reduction_rate: "Taux de Réduction Estimé (%)",
+          div_proposal_price: "▼ Tarification Proposée au Client",
+          lbl_prop_init: "Frais Initiaux de Mise en Place (Unique)",
+          lbl_prop_monthly: "Forfait Mensuel d'Accompagnement (Retainer)",
+          badge_internal: "🔒 Coûts Internes Agence (Masqués en Mode Client)",
+          lbl_cost_init: "Coût Interne de Mise en Place (Unique)",
+          lbl_cost_dir: "Mensuel : Main-d'œuvre Direction Interne (Fixe)",
+          lbl_cost_tool: "Mensuel : APIs IA / Sous-traitance (Variable)",
+          acc_details_title: "⚙️ Options Avancées (Montée en Charge, Revenus Additionnels, Taux Horaire, Émetteur)",
+          helper_wage_title: "💡 Convertisseur Taux Horaire Chargé (Coeff. 1.15x)",
+          lbl_helper_salary: "Salaire Mensuel Brut",
+          lbl_helper_hours: "Heures Travaillées / Mois",
+          btn_apply_wage: "Appliquer le Taux",
+          lbl_ramp_up: "Période de Montée en Charge (50% d'efficacité initiale)",
+          ramp_0: "0 Mois (100% dès le Mois 1)",
+          ramp_1: "1 Mois (50% Mois 1, 100% Mois 2+)",
+          ramp_2: "2 Mois (50% Mois 1-2)",
+          ramp_3: "3 Mois (50% Mois 1-3)",
+          lbl_added_rev: "Marge Brute / Revenus Additionnels Générés (Mensuel, Optionnel)",
+          lbl_issuer_info: "Coordonnées de l'Émetteur (Société, Contact, Téléphone/Email)",
+          ph_issuer_info: "ex. : Agence IA France / Jean Dupont / contact@exemple.fr",
+          sec_history_title: "📁 Historique Sauvegardé & Comparaison de 2 Projets",
+          btn_save_history: "+ Enregistrer ce Cas",
+          btn_compare_2: "⚖️ Comparer les 2 Cochés",
+          btn_export_json: "⬇️ Exporter JSON",
+          btn_import_json: "⬆️ Importer JSON",
+          sec_result_title: "2. Résultats de Simulation ROI & Retour sur Investissement",
+          kpi_monthly_net: "Gain Net Mensuel Client",
+          kpi_payback: "Délai de Récupération (Payback)",
+          kpi_3yr_net: "Gain Net Cumulé sur 3 Ans (36 mois)",
+          kpi_our_profit: "Marge Brute Agence (An 1 / Mois)",
+          sub_1yr_net: "Net An 1 :",
+          sub_3yr_roi: "ROI 3 Ans :",
+          sub_margin: "Marge An 1 :",
+          sub_max_monthly: "Forfait Mensuel Max :",
+          sub_net_mo: "Net/Mois :",
+          sub_payback_short: "Retour :",
+          btn_load: "Charger",
+          lbl_ramp_short: "Montée en charge :",
+          unit_mo_short: "m",
+          untitled_project: "Projet sans titre",
+          msg_invalid_json: "Fichier JSON invalide.",
+          loss_alert_title: "⚠️ Coût d'Opportunité par Mois de Retard",
+          loss_1m: "1 Mois de Retard",
+          loss_6m: "6 Mois de Retard",
+          loss_12m: "12 Mois de Retard",
+          rev_title: "🎯 Calculer le Forfait Mensuel Max selon le Payback Cible",
+          rev_label: "Payback Cible :",
+          rev_unit: "mois max",
+          btn_apply_rev: "Appliquer ce Forfait",
+          btn_open_proposal: "📄 Aperçu Proposition A4 & Imprimer/PDF",
+          btn_copy_summary: "📋 Copier le Résumé",
+          plan3_title: "📊 Comparatif 3 Offres (Essentiel / Standard / Premium)",
+          btn_toggle_3plans: "Afficher / Synchroniser",
+          plan3_hint: "*Modifiez directement les tarifs dans le tableau en rendez-vous pour recalculer instantanément.",
+          th_item: "Critère",
+          th_light: "Essentiel",
+          th_std: "Standard",
+          th_prem: "Premium",
+          td_init: "Frais Initiaux",
+          td_monthly: "Forfait Mensuel",
+          td_red: "Réduction (%)",
+          td_net: "Gain Net/Mois",
+          td_payback: "Retour (Payback)",
+          td_margin: "Marge Mensuelle Agence",
+          disclaimer_result: "*Clause de non-responsabilité : Tous les calculs de ROI, délais de récupération et marges sont des simulations indicatives et ne garantissent aucun résultat financier réel. L'éditeur décline toute responsabilité en cas de dommage.",
+          art_h2_1: "Guide d'Utilisation : Calculateur de ROI IA & Externalisation B2B",
+          art_p_1: "Lorsqu'une agence ou un consultant propose une solution d'automatisation IA ou d'externalisation à un client B2B, la décision repose sur le délai de récupération de l'investissement initial et l'économie nette mensuelle par rapport aux coûts internes actuels.",
+          art_h3_logic: "1. Modélisation Financière Pragmatique",
+          art_li_1: "Économie Nette Réelle : Calcule les gains horaires et prestataires moins le forfait mensuel proposé, avec assistant de taux horaire chargé (1.15x).",
+          art_li_2: "Période de Montée en Charge : Applique un facteur d'efficacité de 50% durant les premiers mois de déploiement.",
+          art_li_3: "Valeur Défensive et Offensive : Combine réduction des coûts et marge brute additionnelle générée par l'IA.",
+          art_li_4: "Suivi des Marges & Mode Client : Sépare coûts fixes et variables d'API, et masque toutes les données internes d'un simple clic en partage d'écran.",
+          art_h2_faq: "Questions Fréquentes (FAQ)",
+          faq_q1: "Q1. Puis-je partager mon écran en rendez-vous client sans dévoiler mes marges ?",
+          faq_a1: "A. Oui. Le 'Mode Client' masque immédiatement tous les coûts internes et marges, avec confirmation requise pour le désactiver.",
+          faq_q2: "Q2. Mes données sont-elles envoyées sur un serveur externe ?",
+          faq_a2: "A. Non. Tous les calculs et sauvegardes restent strictement dans le LocalStorage de votre navigateur.",
+          faq_q3: "Q3. Puis-je exporter la proposition au format PDF A4 ?",
+          faq_a3: "A. Oui. Cliquez sur 'Aperçu Proposition A4' puis sélectionnez 'Enregistrer au format PDF' lors de l'impression.",
+          faq_q4: "Q4. L'outil gère-t-il plusieurs devises et langues ?",
+          faq_a4: "A. Oui, 6 devises principales et 8 langues sont prises en charge avec adaptation automatique des montants.",
+          privacy_link: "Politique de Confidentialité & Mentions Légales",
+          footer_disclaimer: "[Mentions Légales] Les résultats et simulations fournis sur ce site sont donnés à titre indicatif et ne garantissent pas les performances financières futures. L'éditeur décline toute responsabilité en cas de litige ou perte.",
+          modal_prop_guide: "📄 Aperçu Proposition Commerciale A4 (Imprimer ou Enregistrer en PDF)",
+          btn_print_pdf: "🖨️ Imprimer / Enregistrer PDF",
+          btn_close: "✕ Fermer",
+          prop_doc_title: "Proposition de Simulation ROI – IA & Externalisation",
+          prop_case_label: "Projet / Offre :",
+          prop_row_cur: "Coût Opérationnel Mensuel Actuel",
+          prop_row_red: "Réduction Estimée / Montée en Charge",
+          prop_row_init: "Frais Initiaux de Mise en Place (Unique)",
+          prop_row_monthly: "Forfait Mensuel d'Accompagnement",
+          prop_row_added: "Marge Brute / Revenus Additionnels Mensuels",
+          prop_row_net: "Gain Net Mensuel Estimé",
+          prop_row_payback: "Délai Estimé de Récupération",
+          prop_row_1yr: "Gain Net Cumulé 1ère Année (12 Mois)",
+          prop_row_3yr: "Gain Net Cumulé sur 3 Ans (36 Mois) / ROI",
+          prop_row_loss: "Coût d'Opportunité pour 6 Mois de Retard",
+          prop_disclaimer: "*Les chiffres de cette proposition sont des estimations basées sur les paramètres saisis et ne constituent pas un engagement contractuel de résultat. L'auteur et l'éditeur déclinent toute responsabilité.",
+          modal_cmp_title: "⚖️ Comparaison Côte à Côte de 2 Projets",
+          msg_confirm_unlock: "Désactiver le Mode Client ? (Les coûts internes et marges redeviendront visibles)",
+          msg_confirm_clear: "Réinitialiser tous les champs ?",
+          msg_copied: "Copié dans le presse-papiers !",
+          msg_saved: "Enregistré dans l'historique !",
+          msg_select_2: "Veuillez cocher exactement 2 projets à comparer.",
+          msg_no_history: "Aucun projet enregistré pour le moment.",
+          unit_months: " mois",
+          unit_immediate: "Immédiat (frais initiaux 0)",
+          unit_unrecoverable: "Non récupérable (déficit mensuel)",
+          share_title: "Calculateur ROI IA & Externalisation B2B",
+          share_text: "Outil gratuit pour calculer le ROI IA, le délai de récupération, la marge d'agence et exporter des propositions PDF A4 :"
+        },
+        de: {
+          client_banner_text: "🔒 Kunden-Präsentationsmodus AKTIV (Interne Kosten & Margen ausgeblendet)",
+          badge_text: "B2B AI & OUTSOURCING ROI PRO",
+          btn_client_mode_off: "👁️ Kundenmodus: AUS",
+          btn_client_mode_on: "🔒 Kundenmodus: EIN",
+          btn_share: "🔗 Tool teilen",
+          app_h1: "KI-Automatisierung & Outsourcing ROI-Rechner | Amortisation & Marge",
+          app_subtitle: "Berechnen Sie KI-ROI, Outsourcing-Einsparungen, Agentur-Margen, Amortisationszeit und exportieren Sie A4-Angebote als PDF.",
+          sec_input_title: "1. Projektdaten & Kosten eingeben",
+          btn_sample: "✨ Beispiel laden",
+          btn_clear: "🧹 Zurücksetzen",
+          lbl_project_name: "Projekt- / Angebotsname",
+          ph_project_name: "z. B. KI-Workflow & Social-Media-Retainer",
+          lbl_currency: "Währung & Steuerhinweis",
+          tax_excl: "Netto (zzgl. MwSt.)",
+          tax_incl: "Brutto (inkl. MwSt.)",
+          tax_none: "Ohne Steuerhinweis",
+          div_current_cost: "▼ Aktuelle Betriebskosten des Kunden (Vorher)",
+          lbl_cur_hours: "Monatlicher Arbeitsaufwand (Std./Monat)",
+          lbl_cur_rate: "Effektiver Stundensatz (Personalkosten)",
+          lbl_cur_other: "Aktuelle externe Dienstleister- / Toolkosten",
+          lbl_reduction_rate: "Erwartete Aufwandsreduzierung (%)",
+          div_proposal_price: "▼ Angebotspreise (Kundeninvestition)",
+          lbl_prop_init: "Einmalige Setup- / Implementierungsgebühr",
+          lbl_prop_monthly: "Monatliche Betreuungsgebühr (Retainer)",
+          badge_internal: "🔒 Interne Kostenkalkulation (Im Kundenmodus verborgen)",
+          lbl_cost_init: "Interne Setup-Kosten (Einmalig)",
+          lbl_cost_dir: "Monatlich: Interne Projektleitung (Fix)",
+          lbl_cost_tool: "Monatlich: Externe / KI-API-Kosten (Variabel)",
+          acc_details_title: "⚙️ Erweiterte Optionen (Anlaufzeit, Zusatzumsatz, Stundensatz-Rechner, Absender)",
+          helper_wage_title: "💡 Effektiver Stundensatz-Rechner (Faktor 1,15x Lohnnebenkosten)",
+          lbl_helper_salary: "Bruttomonatsgehalt",
+          lbl_helper_hours: "Monatliche Arbeitsstunden",
+          btn_apply_wage: "Satz übernehmen",
+          lbl_ramp_up: "Anlaufphase (50 % Effizienz in den ersten Monaten)",
+          ramp_0: "0 Monate (100 % ab Monat 1)",
+          ramp_1: "1 Monat (50 % in M1, 100 % ab M2)",
+          ramp_2: "2 Monate (50 % in M1–M2)",
+          ramp_3: "3 Monate (50 % in M1–M3)",
+          lbl_added_rev: "Zusätzlicher Rohertrag / Umsatzgewinn (Monatlich, Optional)",
+          lbl_issuer_info: "Absenderinformationen für Angebot (Firma, Ansprechpartner, Kontakt)",
+          ph_issuer_info: "z. B. Apex KI Agentur GmbH / Max Mustermann / info@beispiel.de",
+          sec_history_title: "📁 Gespeicherte Projekte & 2-Fälle-Vergleich",
+          btn_save_history: "+ Berechnung speichern",
+          btn_compare_2: "⚖️ 2 markierte vergleichen",
+          btn_export_json: "⬇️ JSON exportieren",
+          btn_import_json: "⬆️ JSON importieren",
+          sec_result_title: "2. ROI- & Amortisations-Simulationsergebnisse",
+          kpi_monthly_net: "Monatlicher Nettovorteil (Kunde)",
+          kpi_payback: "Amortisationsdauer (Payback)",
+          kpi_3yr_net: "3-Jahres-Nettovorteil (36 Monate)",
+          kpi_our_profit: "Agentur-Rohertrag (Jahr 1 / Monat)",
+          sub_1yr_net: "Netto Jahr 1:",
+          sub_3yr_roi: "3-Jahres-ROI:",
+          sub_margin: "Marge Jahr 1:",
+          sub_max_monthly: "Max. Monatspreis:",
+          sub_net_mo: "Netto/Monat:",
+          sub_payback_short: "Amortisation:",
+          btn_load: "Laden",
+          lbl_ramp_short: "Anlaufzeit:",
+          unit_mo_short: "M.",
+          untitled_project: "Unbenanntes Projekt",
+          msg_invalid_json: "Ungültige JSON-Datei.",
+          loss_alert_title: "⚠️ Opportunitätskosten bei Verzögerung der Einführung",
+          loss_1m: "1 Monat Verzögerung",
+          loss_6m: "6 Monate Verzögerung",
+          loss_12m: "12 Monate Verzögerung",
+          rev_title: "🎯 Maximalen Monatspreis aus Ziel-Amortisation rückrechnen",
+          rev_label: "Ziel-Amortisation:",
+          rev_unit: "Monate",
+          btn_apply_rev: "Monatspreis übernehmen",
+          btn_open_proposal: "📄 A4-Angebotsvorschau & Drucken/PDF",
+          btn_copy_summary: "📋 Zusammenfassung kopieren",
+          plan3_title: "📊 3-Stufen-Paketvergleich (Basis / Standard / Premium)",
+          btn_toggle_3plans: "Ein-/Ausklappen & Sync",
+          plan3_hint: "*Passen Sie Setup- oder Monatspreise im Kundengespräch direkt in der Tabelle an.",
+          th_item: "Kennzahl",
+          th_light: "Basis",
+          th_std: "Standard",
+          th_prem: "Premium",
+          td_init: "Setup-Gebühr",
+          td_monthly: "Monatspreis",
+          td_red: "Reduzierung (%)",
+          td_net: "Nettovorteil/Monat",
+          td_payback: "Amortisation",
+          td_margin: "Agentur-Gewinn/Monat",
+          disclaimer_result: "*Haftungsausschluss: Alle Berechnungen zu ROI, Amortisation und Gewinn sind unverbindliche Simulationswerte und stellen keine Garantie für tatsächliche finanzielle Ergebnisse dar. Der Betreiber übernimmt keine Haftung für Schäden aus der Nutzung.",
+          art_h2_1: "Leitfaden: KI-ROI-Rechner & Outsourcing-Kostenoptimierung",
+          art_p_1: "Bei B2B-Angeboten für KI-Automatisierung, RPA oder Social-Media-Betreuung entscheidet vor allem die klare Darstellung der Amortisationsdauer und der monatlichen Nettoeinsparung über den Vertragsabschluss.",
+          art_h3_logic: "1. Praxisnahe Finanzmodellierung",
+          art_li_1: "Netto-Kosteneinsparung: Berechnet eingesparte Arbeits- und Dienstleisterkosten abzüglich des Retainers inklusive Stundensatz-Helfer (Faktor 1,15x).",
+          art_li_2: "Anlaufphasen-Korrektur: Berücksichtigt Einarbeitungszeiten mit 50 % Effizienz in den ersten Monaten.",
+          art_li_3: "Kostensenkung & Umsatzplus: Kombiniert Einsparungen mit optionalem monatlichem Zusatzrohertrag.",
+          art_li_4: "Interne Margenkontrolle & Kundenmodus: Trennt fixe Personalkosten und variable API-Kosten und blendet interne Daten per Klick aus.",
+          art_h2_faq: "Häufig gestellte Fragen (FAQ)",
+          faq_q1: "Q1. Kann ich meinen Bildschirm im Kundengespräch teilen, ohne interne Kosten zu zeigen?",
+          faq_a1: "A. Ja. Der 'Kundenmodus' blendet alle internen Kostenfelder und Margen sofort aus und fragt vor dem Deaktivieren nach einer Bestätigung.",
+          faq_q2: "Q2. Werden meine Daten an einen externen Server übertragen?",
+          faq_a2: "A. Nein. Alle Berechnungen und Entwürfe verbleiben ausschließlich im LocalStorage Ihres Browsers.",
+          faq_q3: "Q3. Kann ich das Angebot als A4-PDF speichern?",
+          faq_a3: "A. Ja. Klicken Sie auf 'A4-Angebotsvorschau' und wählen Sie im Druckdialog 'Als PDF speichern'.",
+          faq_q4: "Q4. Werden verschiedene Währungen und Sprachen unterstützt?",
+          faq_a4: "A. Ja, 6 Hauptwährungen und 8 Sprachen mit automatischer Währungsskalierung.",
+          privacy_link: "Datenschutzerklärung & Haftungsausschluss",
+          footer_disclaimer: "[Rechtlicher Hinweis] Die auf dieser Website bereitgestellten Berechnungsergebnisse dienen ausschließlich zu Informationszwecken und garantieren keine zukünftigen finanziellen Ergebnisse. Jegliche Haftung des Betreibers ist ausgeschlossen.",
+          modal_prop_guide: "📄 A4-Angebotsvorschau (Drucken oder als PDF speichern)",
+          btn_print_pdf: "🖨️ Drucken / PDF speichern",
+          btn_close: "✕ Schließen",
+          prop_doc_title: "KI- & Outsourcing-ROI-Simulationsangebot",
+          prop_case_label: "Projekt / Paket:",
+          prop_row_cur: "Aktuelle monatliche Betriebskosten",
+          prop_row_red: "Erwartete Reduzierung / Anlaufphase",
+          prop_row_init: "Einmalige Setup-Gebühr",
+          prop_row_monthly: "Monatliche Betreuungsgebühr",
+          prop_row_added: "Zusätzlicher monatlicher Rohertrag",
+          prop_row_net: "Monatlicher Nettovorteil",
+          prop_row_payback: "Geschätzte Amortisationsdauer",
+          prop_row_1yr: "Nettovorteil im 1. Jahr (12 Monate)",
+          prop_row_3yr: "3-Jahres-Nettovorteil (36 Monate) / ROI",
+          prop_row_loss: "Opportunitätskosten bei 6 Monaten Verzögerung",
+          prop_disclaimer: "*Die Zahlen in diesem Angebot sind unverbindliche Schätzungen auf Basis vorläufiger Angaben und stellen keine Ergebnisgarantie dar. Autor und Betreiber übernehmen keine Haftung.",
+          modal_cmp_title: "⚖️ Direktvergleich von 2 gespeicherten Projekten",
+          msg_confirm_unlock: "Kundenmodus deaktivieren? (Interne Kosten und Margen werden wieder sichtbar)",
+          msg_confirm_clear: "Alle Eingabefelder auf Standardwerte zurücksetzen?",
+          msg_copied: "In die Zwischenablage kopiert!",
+          msg_saved: "Im Verlauf gespeichert!",
+          msg_select_2: "Bitte genau 2 Projekte zum Vergleich auswählen.",
+          msg_no_history: "Noch keine gespeicherten Projekte vorhanden.",
+          unit_months: " Monate",
+          unit_immediate: "Sofort (0 Setup-Gebühr)",
+          unit_unrecoverable: "Nicht amortisierbar (monatliches Defizit)",
+          share_title: "KI-Automatisierung & Outsourcing ROI-Rechner",
+          share_text: "Kostenloses Tool zur Berechnung von KI-ROI, Amortisationszeit, Agentur-Marge und A4-PDF-Angeboten:"
+        }
+      };
+
+      const currencyConfig = {
+        JPY: { symbol: "¥", scale: 1, decimals: 0 },
+        USD: { symbol: "$", scale: 0.01, decimals: 0 },
+        EUR: { symbol: "€", scale: 0.01, decimals: 0 },
+        GBP: { symbol: "£", scale: 0.008, decimals: 0 },
+        KRW: { symbol: "₩", scale: 10, decimals: 0 },
+        CNY: { symbol: "¥", scale: 0.05, decimals: 0 }
+      };
+
+      const STORAGE_DRAFT_KEY = "ai_roi_pro_draft_v2";
+      const STORAGE_HISTORY_KEY = "ai_roi_pro_history_v2";
+      const STORAGE_ISSUER_KEY = "ai_roi_pro_issuer_v2";
+      const STORAGE_LANG_KEY = "ai_roi_pro_lang_v2";
+
+      let currentLang = "ja";
+      let isClientMode = false;
+      let lastCalc = null;
+      let lastReversePrice = 0;
+
+      const $ = (id) => document.getElementById(id);
+
+      function detectLanguage(pref) {
+        if (pref && pref !== "auto" && translations[pref]) return pref;
+        const nav = (navigator.language || "ja").toLowerCase();
+        const code = nav.slice(0, 2);
+        return translations[code] ? code : "en";
+      }
+
+      function t(key) {
+        return (translations[currentLang] && translations[currentLang][key]) || translations.ja[key] || key;
+      }
+
+      function showToast(msg) {
+        const el = $("toastMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function formatMoney(val) {
+        const cur = $("currencySelect").value || "JPY";
+        const cfg = currencyConfig[cur] || currencyConfig.JPY;
+        const num = Number.isFinite(val) ? val : 0;
+        const sign = num < 0 ? "-" : "";
+        const abs = Math.round(Math.abs(num));
+        return sign + cfg.symbol + abs.toLocaleString("en-US");
+      }
+
+      function getTaxLabel() {
+        const mode = $("taxSelect").value;
+        if (mode === "excl") return " (" + t("tax_excl") + ")";
+        if (mode === "incl") return " (" + t("tax_incl") + ")";
+        return "";
+      }
+
+      function applyTranslations() {
+        document.documentElement.lang = currentLang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key === "btn_client_mode_off" || key === "btn_client_mode_on") return;
+          el.textContent = t(key);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          el.setAttribute("placeholder", t(key));
+        });
+        updateClientModeButton();
+        updateWagePreview();
+        recalculateAll();
+        renderHistory();
+      }
+
+      function updateClientModeButton() {
+        const btn = $("btnClientMode");
+        if (isClientMode) {
+          document.body.classList.add("is-client-mode");
+          btn.classList.add("client-mode-on");
+          btn.textContent = t("btn_client_mode_on");
+        } else {
+          document.body.classList.remove("is-client-mode");
+          btn.classList.remove("client-mode-on");
+          btn.textContent = t("btn_client_mode_off");
+        }
+      }
+
+      function numVal(id) {
+        const v = parseFloat($(id).value);
+        return Number.isFinite(v) ? v : 0;
+      }
+
+      function computeScenario(params) {
+        const curLaborCost = params.curHours * params.curHourlyRate;
+        const curTotalCost = curLaborCost + params.curOtherCost;
+        const redRate = Math.min(100, Math.max(0, params.reductionRate)) / 100;
+
+        // 100%稼働時の月間削減額 + 追加粗利効果
+        const steadyMonthlySaved = curTotalCost * redRate;
+        const steadyGrossBenefit = steadyMonthlySaved + params.addedRevenueMonthly;
+        const steadyNetMonthly = steadyGrossBenefit - params.propMonthlyFee;
+
+        // 立ち上がり期間補正（対象月数は削減・追加売上効果が50%となる）
+        const ramp = Math.min(12, Math.max(0, Math.floor(params.rampUpMonths)));
+        let cumulativeCash = -params.propInitFee;
+        let paybackMonths = null;
+
+        if (params.propInitFee <= 0 && steadyNetMonthly >= 0) {
+          paybackMonths = 0;
+        } else {
+          for (let m = 1; m <= 60; m++) {
+            const factor = m <= ramp ? 0.5 : 1.0;
+            const mBenefit = steadyGrossBenefit * factor - params.propMonthlyFee;
+            const prevCash = cumulativeCash;
+            cumulativeCash += mBenefit;
+            if (paybackMonths === null && cumulativeCash >= 0 && mBenefit > 0) {
+              const needed = -prevCash;
+              paybackMonths = (m - 1) + (needed / mBenefit);
+            }
+          }
+        }
+
+        // 初年度（12ヶ月）累計純メリット（初期費控除後）
+        let firstYearNet = -params.propInitFee;
+        for (let m = 1; m <= 12; m++) {
+          const factor = m <= ramp ? 0.5 : 1.0;
+          firstYearNet += (steadyGrossBenefit * factor - params.propMonthlyFee);
+        }
+
+        // 3年間（36ヶ月）累計純メリット（初期費控除後）
+        let threeYearNet = -params.propInitFee;
+        let threeYearTotalFee = params.propInitFee + params.propMonthlyFee * 36;
+        for (let m = 1; m <= 36; m++) {
+          const factor = m <= ramp ? 0.5 : 1.0;
+          threeYearNet += (steadyGrossBenefit * factor - params.propMonthlyFee);
+        }
+
+        const roi3Yr = threeYearTotalFee > 0 ? (threeYearNet / threeYearTotalFee) * 100 : 0;
+
+        // 自社粗利計算
+        const ourMonthlyCost = params.costDirMonthly + params.costToolMonthly;
+        const ourMonthlyProfit = params.propMonthlyFee - ourMonthlyCost;
+        const ourInitProfit = params.propInitFee - params.costInitInternal;
+        const ourFirstYearProfit = ourInitProfit + ourMonthlyProfit * 12;
+        const ourFirstYearRevenue = params.propInitFee + params.propMonthlyFee * 12;
+        const ourFirstYearMargin = ourFirstYearRevenue > 0 ? (ourFirstYearProfit / ourFirstYearRevenue) * 100 : 0;
+
+        return {
+          curTotalCost,
+          steadyMonthlySaved,
+          steadyGrossBenefit,
+          steadyNetMonthly,
+          paybackMonths,
+          firstYearNet,
+          threeYearNet,
+          roi3Yr,
+          ourMonthlyProfit,
+          ourFirstYearProfit,
+          ourFirstYearMargin
+        };
+      }
+
+      function formatPayback(pb) {
+        if (pb === 0) return t("unit_immediate");
+        if (pb === null || pb > 60) return t("unit_unrecoverable");
+        return pb.toFixed(1) + t("unit_months");
+      }
+
+      function sync3PlansFromMain() {
+        const init = numVal("propInitFee");
+        const mo = numVal("propMonthlyFee");
+        const red = numVal("reductionRate");
+
+        $("pLightInit").value = Math.round(init * 0.6);
+        $("pLightMonth").value = Math.round(mo * 0.65);
+        $("pLightRed").value = Math.max(10, Math.round(red * 0.7));
+
+        $("pStdInit").value = Math.round(init);
+        $("pStdMonth").value = Math.round(mo);
+        $("pStdRed").value = Math.round(red);
+
+        $("pPremInit").value = Math.round(init * 1.6);
+        $("pPremMonth").value = Math.round(mo * 1.55);
+        $("pPremRed").value = Math.min(98, Math.round(red * 1.15));
+      }
+
+      function recalc3Plans() {
+        const base = {
+          curHours: numVal("curHours"),
+          curHourlyRate: numVal("curHourlyRate"),
+          curOtherCost: numVal("curOtherCost"),
+          rampUpMonths: numVal("rampUpMonths"),
+          addedRevenueMonthly: numVal("addedRevenueMonthly"),
+          costInitInternal: numVal("costInitInternal"),
+          costDirMonthly: numVal("costDirMonthly"),
+          costToolMonthly: numVal("costToolMonthly")
+        };
+
+        const tiers = [
+          { prefix: "pLight", costRatio: 0.7 },
+          { prefix: "pStd", costRatio: 1.0 },
+          { prefix: "pPrem", costRatio: 1.45 }
+        ];
+
+        tiers.forEach((tier) => {
+          const init = numVal(tier.prefix + "Init");
+          const month = numVal(tier.prefix + "Month");
+          const red = numVal(tier.prefix + "Red");
+
+          const res = computeScenario({
+            ...base,
+            propInitFee: init,
+            propMonthlyFee: month,
+            reductionRate: red,
+            costDirMonthly: base.costDirMonthly * tier.costRatio,
+            costToolMonthly: base.costToolMonthly * tier.costRatio
+          });
+
+          $(tier.prefix + "Net").textContent = formatMoney(res.steadyNetMonthly);
+          $(tier.prefix + "Payback").textContent = formatPayback(res.paybackMonths);
+          $(tier.prefix + "Profit").textContent = formatMoney(res.ourMonthlyProfit);
+        });
+      }
+
+      function recalculateAll(syncPlans = false) {
+        const params = {
+          curHours: numVal("curHours"),
+          curHourlyRate: numVal("curHourlyRate"),
+          curOtherCost: numVal("curOtherCost"),
+          reductionRate: numVal("reductionRate"),
+          propInitFee: numVal("propInitFee"),
+          propMonthlyFee: numVal("propMonthlyFee"),
+          costInitInternal: numVal("costInitInternal"),
+          costDirMonthly: numVal("costDirMonthly"),
+          costToolMonthly: numVal("costToolMonthly"),
+          rampUpMonths: numVal("rampUpMonths"),
+          addedRevenueMonthly: numVal("addedRevenueMonthly")
+        };
+
+        const res = computeScenario(params);
+        lastCalc = { params, res };
+
+        $("resMonthlyNet").textContent = formatMoney(res.steadyNetMonthly) + getTaxLabel();
+        $("resMonthlyDetail").textContent =
+          formatMoney(res.curTotalCost) + " → " + formatMoney(res.curTotalCost - res.steadyMonthlySaved);
+
+        $("resPayback").textContent = formatPayback(res.paybackMonths);
+        $("resFirstYearNet").textContent = t("sub_1yr_net") + " " + formatMoney(res.firstYearNet);
+
+        $("res3YrNet").textContent = formatMoney(res.threeYearNet);
+        $("res3YrRoi").textContent = t("sub_3yr_roi") + " " + Math.round(res.roi3Yr) + "%";
+
+        $("resOurProfit").textContent = formatMoney(res.ourFirstYearProfit) + " / " + formatMoney(res.ourMonthlyProfit);
+        $("resOurMargin").textContent = t("sub_margin") + " " + res.ourFirstYearMargin.toFixed(1) + "%";
+
+        // 機会損失（月間純メリットがプラスの場合に損失額を表示）
+        const monthlyOpportunity = Math.max(0, res.steadyNetMonthly);
+        $("loss1M").textContent = formatMoney(monthlyOpportunity);
+        $("loss6M").textContent = formatMoney(monthlyOpportunity * 6);
+        $("loss12M").textContent = formatMoney(monthlyOpportunity * 12);
+
+        // 目標回収月数からの逆算
+        const targetM = Math.max(1, numVal("targetPaybackMonths"));
+        const ramp = Math.min(targetM, Math.max(0, Math.floor(params.rampUpMonths)));
+        let totalGrossInTarget = 0;
+        for (let m = 1; m <= targetM; m++) {
+          totalGrossInTarget += res.steadyGrossBenefit * (m <= ramp ? 0.5 : 1.0);
+        }
+        const maxMonthlyFee = Math.max(0, (totalGrossInTarget - params.propInitFee) / targetM);
+        lastReversePrice = Math.round(maxMonthlyFee);
+        $("reverseResultText").textContent =
+          t("sub_max_monthly") + " " + formatMoney(lastReversePrice) + getTaxLabel();
+
+        if (syncPlans) {
+          sync3PlansFromMain();
+        }
+        recalc3Plans();
+        saveDraft();
+      }
+
+      function updateWagePreview() {
+        const sal = numVal("helperMonthlySalary");
+        const hrs = Math.max(1, numVal("helperWorkHours"));
+        const rate = Math.round((sal / hrs) * 1.15);
+        $("helperWagePreview").textContent = "≒ " + formatMoney(rate) + " / h";
+        return rate;
+      }
+
+      function saveDraft() {
+        try {
+          const data = {
+            projectName: $("projectName").value,
+            currencySelect: $("currencySelect").value,
+            taxSelect: $("taxSelect").value,
+            curHours: $("curHours").value,
+            curHourlyRate: $("curHourlyRate").value,
+            curOtherCost: $("curOtherCost").value,
+            reductionRate: $("reductionRate").value,
+            propInitFee: $("propInitFee").value,
+            propMonthlyFee: $("propMonthlyFee").value,
+            costInitInternal: $("costInitInternal").value,
+            costDirMonthly: $("costDirMonthly").value,
+            costToolMonthly: $("costToolMonthly").value,
+            rampUpMonths: $("rampUpMonths").value,
+            addedRevenueMonthly: $("addedRevenueMonthly").value,
+            targetPaybackMonths: $("targetPaybackMonths").value
+          };
+          localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(data));
+          localStorage.setItem(STORAGE_ISSUER_KEY, $("issuerInfo").value);
+        } catch (e) {}
+      }
+
+      function loadDraft() {
+        try {
+          const issuer = localStorage.getItem(STORAGE_ISSUER_KEY);
+          if (issuer !== null) $("issuerInfo").value = issuer;
+          const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+          if (!raw) return false;
+          const d = JSON.parse(raw);
+          Object.keys(d).forEach((k) => {
+            if ($(k)) $(k).value = d[k];
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function applySampleTemplate() {
+        const cur = $("currencySelect").value || "JPY";
+        const scale = (currencyConfig[cur] || currencyConfig.JPY).scale;
+        const s = (v) => Math.max(1, Math.round(v * scale));
+
+        $("projectName").value = t("ph_project_name").replace(/^例：|^e\.g\.,\s*|^예:\s*|^ej\.,\s*|^ex\.\s*:\s*|^z\.\s*B\.\s*/i, "");
+        $("curHours").value = 80;
+        $("curHourlyRate").value = s(3000);
+        $("curOtherCost").value = s(50000);
+        $("reductionRate").value = 75;
+        $("propInitFee").value = s(300000);
+        $("propMonthlyFee").value = s(120000);
+        $("costInitInternal").value = s(90000);
+        $("costDirMonthly").value = s(30000);
+        $("costToolMonthly").value = s(15000);
+        $("rampUpMonths").value = "1";
+        $("addedRevenueMonthly").value = s(30000);
+        recalculateAll(true);
+      }
+
+      function clearInputs() {
+        if (!window.confirm(t("msg_confirm_clear"))) return;
+        $("projectName").value = "";
+        $("curHours").value = 0;
+        $("curHourlyRate").value = 0;
+        $("curOtherCost").value = 0;
+        $("reductionRate").value = 50;
+        $("propInitFee").value = 0;
+        $("propMonthlyFee").value = 0;
+        $("costInitInternal").value = 0;
+        $("costDirMonthly").value = 0;
+        $("costToolMonthly").value = 0;
+        $("rampUpMonths").value = "0";
+        $("addedRevenueMonthly").value = 0;
+        recalculateAll(true);
+      }
+
+      /* 履歴管理・2案件比較・JSON入出力 */
+      function getHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setHistory(list) {
+        try {
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function saveCurrentToHistory() {
+        if (!lastCalc) return;
+        const list = getHistory();
+        const item = {
+          id: Date.now().toString(),
+          savedAt: new Date().toLocaleDateString(),
+          name: $("projectName").value.trim() || t("untitled_project"),
+          currency: $("currencySelect").value,
+          params: lastCalc.params,
+          summary: {
+            monthlyNet: lastCalc.res.steadyNetMonthly,
+            payback: lastCalc.res.paybackMonths,
+            threeYearNet: lastCalc.res.threeYearNet,
+            ourFirstYearProfit: lastCalc.res.ourFirstYearProfit
+          }
+        };
+        list.unshift(item);
+        setHistory(list.slice(0, 30));
+        renderHistory();
+        showToast(t("msg_saved"));
+      }
+
+      function renderHistory() {
+        const container = $("historyList");
+        const list = getHistory();
+        if (!list.length) {
+          container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); margin:4px 0;">${t("msg_no_history")}</p>`;
+          return;
+        }
+        container.innerHTML = list.map((item) => `
+          <div class="history-item">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+              <input type="checkbox" class="cmp-check" value="${item.id}" style="width:18px; height:18px;" />
+              <div class="history-meta">
+                <strong>${escapeHtml(item.name)}</strong> <span style="color:var(--text-muted); font-size:12px;">(${item.savedAt})</span><br/>
+                <span style="font-size:12px; color:var(--primary);">${t("sub_net_mo")} ${formatMoney(item.summary.monthlyNet)} / ${t("sub_payback_short")} ${formatPayback(item.summary.payback)}</span>
+              </div>
+            </label>
+            <div class="history-actions">
+              <button type="button" class="btn btn-sm" data-load-id="${item.id}">${t("btn_load")}</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-del-id="${item.id}">✕</button>
+            </div>
+          </div>
+        `).join("");
+
+        container.querySelectorAll("[data-load-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = getHistory().find((x) => x.id === btn.getAttribute("data-load-id"));
+            if (!found) return;
+            $("projectName").value = found.name;
+            $("currencySelect").value = found.currency || "JPY";
+            Object.keys(found.params).forEach((k) => {
+              if ($(k)) $(k).value = found.params[k];
+            });
+            recalculateAll(true);
+          });
+        });
+
+        container.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const next = getHistory().filter((x) => x.id !== btn.getAttribute("data-del-id"));
+            setHistory(next);
+            renderHistory();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function openCompareModal() {
+        const checked = Array.from(document.querySelectorAll(".cmp-check:checked")).map((c) => c.value);
+        if (checked.length !== 2) {
+          showToast(t("msg_select_2"));
+          return;
+        }
+        const list = getHistory();
+        const a = list.find((x) => x.id === checked[0]);
+        const b = list.find((x) => x.id === checked[1]);
+        if (!a || !b) return;
+
+        const resA = computeScenario(a.params);
+        const resB = computeScenario(b.params);
+
+        $("compareTableWrap").innerHTML = `
+          <table class="proposal-table">
+            <thead>
+              <tr>
+                <th>${t("th_item")}</th>
+                <th>${escapeHtml(a.name)}</th>
+                <th>${escapeHtml(b.name)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>${t("td_init")}</th><td>${formatMoney(a.params.propInitFee)}</td><td>${formatMoney(b.params.propInitFee)}</td></tr>
+              <tr><th>${t("td_monthly")}</th><td>${formatMoney(a.params.propMonthlyFee)}</td><td>${formatMoney(b.params.propMonthlyFee)}</td></tr>
+              <tr><th>${t("td_red")}</th><td>${a.params.reductionRate}%</td><td>${b.params.reductionRate}%</td></tr>
+              <tr><th>${t("kpi_monthly_net")}</th><td><strong>${formatMoney(resA.steadyNetMonthly)}</strong></td><td><strong>${formatMoney(resB.steadyNetMonthly)}</strong></td></tr>
+              <tr><th>${t("kpi_payback")}</th><td><strong>${formatPayback(resA.paybackMonths)}</strong></td><td><strong>${formatPayback(resB.paybackMonths)}</strong></td></tr>
+              <tr><th>${t("kpi_3yr_net")}</th><td>${formatMoney(resA.threeYearNet)} (${Math.round(resA.roi3Yr)}%)</td><td>${formatMoney(resB.threeYearNet)} (${Math.round(resB.roi3Yr)}%)</td></tr>
+              <tr class="internal-only"><th>${t("kpi_our_profit")}</th><td>${formatMoney(resA.ourFirstYearProfit)}</td><td>${formatMoney(resB.ourFirstYearProfit)}</td></tr>
+            </tbody>
+          </table>
+        `;
+        $("compareModal").classList.add("open");
+      }
+
+      /* A4提案書モーダル＆印刷 */
+      function openProposalModal() {
+        if (!lastCalc) return;
+        const { params, res } = lastCalc;
+        const tax = getTaxLabel();
+
+        $("propIssuerOutput").textContent = $("issuerInfo").value.trim() || "";
+        $("propDateOutput").textContent = new Date().toLocaleDateString();
+        $("propTaxNoteOutput").textContent = tax ? tax.replace(/[()]/g, "") : "";
+        $("propCaseNameOutput").textContent = $("projectName").value.trim() || t("prop_doc_title");
+
+        $("propCurCostOut").textContent = formatMoney(res.curTotalCost) + tax;
+        $("propRedCondOut").textContent = `${params.reductionRate}% / ${t("lbl_ramp_short")} ${params.rampUpMonths}${t("unit_mo_short")}`;
+        $("propInitFeeOut").textContent = formatMoney(params.propInitFee) + tax;
+        $("propMonthlyFeeOut").textContent = formatMoney(params.propMonthlyFee) + tax;
+        $("propAddedRevOut").textContent = formatMoney(params.addedRevenueMonthly) + tax;
+        $("propMonthlyNetOut").textContent = formatMoney(res.steadyNetMonthly) + tax;
+        $("propPaybackOut").textContent = formatPayback(res.paybackMonths);
+        $("prop1YrNetOut").textContent = formatMoney(res.firstYearNet);
+        $("prop3YrNetOut").textContent = `${formatMoney(res.threeYearNet)} (ROI: ${Math.round(res.roi3Yr)}%)`;
+        $("propLoss6MOut").textContent = formatMoney(Math.max(0, res.steadyNetMonthly) * 6);
+
+        $("proposalModal").classList.add("open");
+      }
+
+      function buildShareText() {
+        if (!lastCalc) return "";
+        const { params, res } = lastCalc;
+        const name = $("projectName").value.trim() || t("prop_doc_title");
+        return [
+          `【${name}】`,
+          `・${t("kpi_monthly_net")}: ${formatMoney(res.steadyNetMonthly)}${getTaxLabel()}`,
+          `・${t("kpi_payback")}: ${formatPayback(res.paybackMonths)}`,
+          `・${t("kpi_3yr_net")}: ${formatMoney(res.threeYearNet)} (ROI ${Math.round(res.roi3Yr)}%)`,
+          `・${t("prop_row_init")}: ${formatMoney(params.propInitFee)} / ${t("prop_row_monthly")}: ${formatMoney(params.propMonthlyFee)}`
+        ].join("\n");
+      }
+
+      function shareTool() {
+        const shareData = {
+          title: t("share_title"),
+          text: t("share_text"),
+          url: window.location.href
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(shareData.text + " " + shareData.url).then(() => {
+            showToast(t("msg_copied"));
+          });
+        }
+      }
+
+      /* イベントバインド */
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem(STORAGE_LANG_KEY) || "auto";
+        $("langSelect").value = savedLang;
+        currentLang = detectLanguage(savedLang);
+
+        const hasDraft = loadDraft();
+        applyTranslations();
+        if (!hasDraft) {
+          sync3PlansFromMain();
+          recalculateAll(true);
+        } else {
+          sync3PlansFromMain();
+          recalculateAll(false);
+        }
+
+        $("langSelect").addEventListener("change", (e) => {
+          const val = e.target.value;
+          localStorage.setItem(STORAGE_LANG_KEY, val);
+          currentLang = detectLanguage(val);
+          applyTranslations();
+        });
+
+        $("btnClientMode").addEventListener("click", () => {
+          if (isClientMode) {
+            if (!window.confirm(t("msg_confirm_unlock"))) return;
+            isClientMode = false;
+          } else {
+            isClientMode = true;
+          }
+          updateClientModeButton();
+        });
+
+        const mainInputs = [
+          "projectName", "currencySelect", "taxSelect",
+          "curHours", "curHourlyRate", "curOtherCost", "reductionRate",
+          "propInitFee", "propMonthlyFee",
+          "costInitInternal", "costDirMonthly", "costToolMonthly",
+          "rampUpMonths", "addedRevenueMonthly", "targetPaybackMonths", "issuerInfo"
+        ];
+        mainInputs.forEach((id) => {
+          $(id).addEventListener("input", () => recalculateAll(false));
+          $(id).addEventListener("change", () => recalculateAll(false));
+        });
+
+        ["pLightInit", "pLightMonth", "pLightRed", "pStdInit", "pStdMonth", "pStdRed", "pPremInit", "pPremMonth", "pPremRed"].forEach((id) => {
+          $(id).addEventListener("input", recalc3Plans);
+        });
+
+        $("helperMonthlySalary").addEventListener("input", updateWagePreview);
+        $("helperWorkHours").addEventListener("input", updateWagePreview);
+        $("btnApplyWage").addEventListener("click", () => {
+          $("curHourlyRate").value = updateWagePreview();
+          recalculateAll(false);
+        });
+
+        $("btnApplyReversePrice").addEventListener("click", () => {
+          $("propMonthlyFee").value = lastReversePrice;
+          recalculateAll(true);
+        });
+
+        $("btnToggle3Plans").addEventListener("click", () => {
+          sync3PlansFromMain();
+          recalc3Plans();
+        });
+
+        $("btnLoadSample").addEventListener("click", applySampleTemplate);
+        $("btnClearForm").addEventListener("click", clearInputs);
+        $("btnSaveHistory").addEventListener("click", saveCurrentToHistory);
+        $("btnCompareSelected").addEventListener("click", openCompareModal);
+
+        $("btnExportJson").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "ai-roi-cases-" + new Date().toISOString().slice(0, 10) + ".json";
+          a.click();
+        });
+
+        $("inputImportJson").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (Array.isArray(parsed)) {
+                setHistory(parsed);
+                renderHistory();
+                showToast(t("msg_saved"));
+              }
+            } catch (err) {
+              showToast(t("msg_invalid_json"));
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        $("btnOpenProposal").addEventListener("click", openProposalModal);
+        $("btnCloseProposal").addEventListener("click", () => $("proposalModal").classList.remove("open"));
+        $("btnCloseCompare").addEventListener("click", () => $("compareModal").classList.remove("open"));
+
+        $("btnPrintProposal").addEventListener("click", () => {
+          document.body.classList.add("print-proposal-mode");
+          window.print();
+          setTimeout(() => document.body.classList.remove("print-proposal-mode"), 500);
+        });
+
+        $("btnCopySummary").addEventListener("click", () => {
+          const txt = buildShareText();
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(txt).then(() => showToast(t("msg_copied")));
+          }
+        });
+
+        $("btnShareHeader").addEventListener("click", shareTool);
+        $("btnShareResult").addEventListener("click", shareTool);
+      });
+    })();
+  </script>
+</body>
+</html>
