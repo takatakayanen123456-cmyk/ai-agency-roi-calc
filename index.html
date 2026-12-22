@@ -46,17 +46,14 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* AdSense広告スロット（審査前・広告未設定時は完全非表示） */
+    /* AdSense広告スロット（display: block & 高さ固定なしで審査中空白防止） */
     .ad-slot {
-      display: none;
+      display: block;
       width: 100%;
       max-width: 1080px;
       margin: 12px auto;
       text-align: center;
       overflow: hidden;
-    }
-    .ad-slot.ad-active {
-      display: block;
     }
 
     /* ヘッダー */
@@ -749,8 +746,18 @@
     </div>
   </header>
 
-  <!-- AdSense広告枠1（ヘッダー下・審査前非表示） -->
-  <div class="ad-slot" id="adSlotTop" aria-hidden="true"></div>
+  <!-- AdSense広告枠1（ヘッダー下・審査通過後に自動反映） -->
+  <div class="ad-slot" id="adSlotTop">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8713063737815422"
+         data-ad-slot="6346072913"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
 
   <main class="container">
     <div class="main-grid">
@@ -1043,8 +1050,18 @@
       </section>
     </div>
 
-    <!-- AdSense広告枠2（結果画面下・解説記事上・審査前非表示） -->
-    <div class="ad-slot" id="adSlotMiddle" aria-hidden="true"></div>
+    <!-- AdSense広告枠2（結果画面下・解説記事上・審査通過後に自動反映） -->
+    <div class="ad-slot" id="adSlotMiddle">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-8713063737815422"
+           data-ad-slot="8178029333"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
 
     <!-- SEO・AdSense審査対策：充実した解説記事・計算ロジック・FAQ -->
     <article class="card article-section">
@@ -1830,7 +1847,7 @@ es: {
           faq_q4: "Q4. ¿Admite múltiples monedas e idiomas para clientes internacionales?",
           faq_a4: "A. Sí, soporta 6 divisas principales y 8 idiomas con ajuste automático de escala monetaria.",
           privacy_link: "Política de Privacidad y Aviso Legal",
-          footer_disclaimer: "[Aviso Legal] Los resultados y simulaciones de este sitio son solo de referencia y no garantizan exactitud ni resultados financieros futuros. El operador no asume ninguna responsabilidad por pérdidas o disputas derivadas de su uso.",
+          footer_disclaimer: "[Aviso Legal] Los resultados y simulaciones de este sitio son solo de referencia y no garantizan exactitud ni resultados financieros futuros. El operador no asume ninguna responsabilidad por pérdidas o disputas derivadas del uso.",
           modal_prop_guide: "📄 Vista Previa de Propuesta A4 (Imprimir o Guardar como PDF)",
           btn_print_pdf: "🖨️ Imprimir / Guardar PDF",
           btn_close: "✕ Cerrar",
